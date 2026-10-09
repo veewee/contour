@@ -12,9 +12,8 @@ Contour is a code review viewer for your own machine. This repository holds the 
 
 1. Open the [latest release](../../releases/latest) and download the DMG for your Mac: `arm64` for Apple Silicon, `x64` for Intel.
 2. Open the DMG and drag Contour to Applications.
-3. Open Contour from Applications. The app is not signed by Apple yet, so macOS stops it the first time:
-   - If macOS says it cannot verify the app, open System Settings, Privacy & Security, and click Open Anyway.
-   - If macOS says the app is damaged, run this once in Terminal and open it again:
+3. Open Contour from Applications. The app is signed, but not by Apple yet, so macOS stops it the first time and says it cannot verify the app. Click Done, open System Settings, Privacy & Security, click Open Anyway next to the line about Contour and confirm. Contour then opens, and opens normally from then on.
+   - If macOS says the app is damaged instead, which older versions did, run this once in Terminal and open it again:
 
      ```
      xattr -cr /Applications/Contour.app
@@ -46,7 +45,8 @@ Then ask your agent to review a pull or merge request in Contour, for example by
 ## Day to day
 
 - Closing the window keeps Contour running in the menu bar, so the command and your agent keep working. Quit from the menu bar icon.
-- Updates: Contour checks this repository at start and once a day and shows a new version in Settings, Updates, with its release notes. It uses your `gh` login when you have one, otherwise a GitHub token with read access to this repository that you add there. Download, then drag the new version to Applications.
+- Updates: Contour checks this repository at start and once a day and shows a new version in the menu bar and in Settings, Updates, with its release notes. It uses your `gh` login when you have one, otherwise a GitHub token with read access to this repository that you save there (a fine-grained token with Contents read-only on this repository, or a classic token with `repo`); Settings, Updates says which one it uses. Click Download: the DMG for your Mac goes to Downloads and is checked against the release's checksums. Quit Contour, open the DMG and drag Contour to Applications to replace the old one. Your settings, keys, reviews and the `contour` command stay. A version downloaded this way opens without the Open Anyway step.
+- If Settings says after an update that it could not open a key saved in the Keychain, paste the key again and save.
 
 ## Contour in Docker as well
 

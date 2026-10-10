@@ -6,7 +6,7 @@ Contour is a code review viewer for your own machine. This repository holds the 
 
 - A Mac with Apple Silicon or Intel.
 - git, as most developers have it already (Xcode or the Command Line Tools, Homebrew, ...). Contour picks the one your terminal uses.
-- For the story and PicAIsso: an Anthropic API key or an Anthropic-compatible router. Without one, Contour still shows the map, the diff and the tests.
+- For the story and PicAIsso: Claude Code installed and logged in, an Anthropic API key, or an Anthropic-compatible router. Without one, Contour still shows the map, the diff and the tests.
 
 ## Install
 
@@ -22,12 +22,12 @@ Contour is a code review viewer for your own machine. This repository holds the 
 ## First start
 
 - Contour asks for your admin password once, to put the `contour` command in `/usr/local/bin`. If you decline, it uses `~/.contour/bin` instead, and Settings, Command line shows the line to add to your shell profile.
-- Settings opens with the defaults: projects folder `~/Projects`, data folder `~/.contour`, port 4177 (the next free one when 4177 is taken). Change the projects folder if your checkouts live elsewhere.
-- Settings, AI: switch the story and PicAIsso on or off, then pick a provider:
-  - Anthropic (Claude): paste your API key.
-  - Custom router (Anthropic-compatible): the router's address and token, and the model names your router expects.
+- A welcome screen opens with three steps:
+  1. Your projects: the folder that holds your checkouts, `~/Projects` unless you choose another. It says how many git repositories it finds there.
+  2. AI for the story and PicAIsso: Claude Code on this Mac (the `claude` you installed, on your own login; offered when Contour finds it), an Anthropic API key, a custom router with its address and token, or without AI for now. Press Test connection to check it. Keys and tokens are kept in the macOS Keychain.
+  3. The command line and your agent: whether the `contour` command is installed, and Install the skill, which does what `contour skills install` does.
 
-  Press Test connection to check it. Keys and tokens are kept in the macOS Keychain.
+  Get started saves your choices and opens the projects; Skip for now saves nothing. The welcome screen shows once. Everything on it can be changed later in Settings, where the data folder (`~/.contour`) and the port (4177, or the next free one) are too.
 
 ## The contour command and your agent
 

@@ -24,7 +24,7 @@ Contour is a code review viewer for your own machine. This repository holds the 
 - Contour asks for your admin password once, to put the `contour` command in `/usr/local/bin`. If you decline, it uses `~/.contour/bin` instead, and Settings, Command line shows the line to add to your shell profile.
 - A welcome screen opens with three steps:
   1. Your projects: the folder that holds your checkouts, `~/Projects` unless you choose another. It says how many git repositories it finds there.
-  2. AI for the story and PicAIsso: Claude Code on this Mac (the `claude` you installed, on your own login; offered when Contour finds it), an Anthropic API key, a custom router with its address and token, or without AI for now. Press Test connection to check it. Keys and tokens are kept in the macOS Keychain.
+  2. AI for the story and PicAIsso: Claude Code on this computer (the `claude` you installed, on your own login; offered when Contour finds it), an Anthropic API key, a custom router with its address and token, or without AI for now. Press Test connection to check it. Keys and tokens are kept in the macOS Keychain.
   3. The command line and your agent: whether the `contour` command is installed, and Install the skill, which does what `contour skills install` does.
 
   Get started saves your choices and opens the projects; Skip for now saves nothing. The welcome screen shows once. Everything on it can be changed later in Settings, where the data folder (`~/.contour`) and the port (4177, or the next free one) are too.
@@ -53,6 +53,14 @@ Then ask your agent to review a pull or merge request in Contour, for example by
 The app and the Docker launcher both keep reviews in `~/.contour`, so the app shows the reviews you already have. Do not run both at the same time: stop Docker first with `contour stop`. If the Docker launcher's `contour` comes first on your PATH, Settings, Command line says so and shows how to put the app's command first.
 
 To go back to Docker: Settings, Command line, Remove from PATH; quit Contour from the menu bar; move it to the Trash; then start the launcher with `contour` again.
+
+## Windows and Linux
+
+The releases here hold the Mac app. The app also builds for Windows and Linux, but those builds are not attached here yet; ask Toon if you need one.
+
+On Windows, run `Contour-<version>-win-x64.exe`. It installs Contour for you alone, without an admin prompt, and puts the `contour` command on your Path; open a new terminal to use it. The installer is not signed yet, so Windows SmartScreen warns about it: click More info, then Run anyway. You need Git for Windows, and for Claude Code on this computer, its native installer (`claude.exe`).
+
+On Linux, install the deb with `sudo apt install ./Contour-<version>-linux-amd64.deb` (`-linux-arm64.deb` on arm64), or unpack the tar.gz anywhere and run `contour-desktop` in it. Contour puts the `contour` command in `~/.local/bin`; log in again if that folder was not on your PATH yet. Keys are kept with your desktop keyring (GNOME Keyring or KWallet); without one, Contour keeps none. Without a tray, as on GNOME without an extension, starting Contour again opens its window, and `contour stop` quits it.
 
 ## Questions and problems
 

@@ -1,6 +1,6 @@
 # Feedback
 
-Questions, ideas and bugs go in the [issues](https://github.com/veewee/contour/issues). Pick the template that fits: a bug, an idea or a question.
+Questions, ideas and bugs go in the [issues](https://github.com/veewee/contour/issues). Pick the template that fits: a bug, an idea or a question. Look at [Troubleshooting](troubleshooting.md) first, for the problems that come up most.
 
 ## What to include
 

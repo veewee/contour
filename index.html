@@ -134,6 +134,10 @@ button.play { border: 0; cursor: pointer; font: 500 .8rem var(--mono); padding: 
 .nav-links a:not(.btn):hover { color: var(--teal); opacity: 1; }
 .nav-links a.sponsor-link { color: var(--amber); opacity: 1; }
 .nav-links a.sponsor-link:hover { color: #fff; }
+@media (max-width: 560px) {
+  .nav-links { gap: 16px; }
+  .nav-links a:not(.btn):not(.sponsor-link) { display: none; }
+}
 .all-dl, .foot-links { font-size: .82rem; }
 .all-dl { margin: 12px 0 0; color: #8fa3ab; }
 .all-dl a { color: var(--teal); }

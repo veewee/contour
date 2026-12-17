@@ -441,7 +441,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <ol class="steps"><li>Pass the report your test run wrote, or let Contour find it: PHPUnit, Infection, Stryker, Jest and Vitest</li><li>Each changed line gets a mark: green ran, amber ran but a mutant survived, red did not run</li><li>Click the count on a file, class or method to read its mutants, as the line was and as the mutant changed it</li></ol>
       <p style="color:var(--mut);margin:14px 0 0">Contour reads the report. It never runs your tests.</p>
     </div>
-    <figure class="win" style="margin:0" aria-label="Diff with coverage marks and a surviving mutant">
+    <figure class="win has-clip" data-clip="videos/contour-coverage.mp4" data-label="Coverage and mutants: which changed lines ran, and the mutants that survived, as the line was and as it was changed" style="margin:0" aria-label="Diff with coverage marks and a surviving mutant">
       <div class="win-bar"><b>acme-user-api</b> feature/user-payload-validation</div>
       <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 2</span></div>
       <svg viewBox="0 0 600 300" role="img" aria-label="Six changed lines: four ran, one ran with a surviving mutant, one did not run, and the mutant that survived">
@@ -461,7 +461,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <text x="32" y="272" fill="var(--mut)" font-size="10">The tests run this line and none of them noticed the change.</text>
         </g>
       </svg>
-    </figure>
+    <button class="play" type="button" aria-label="Play the clip: Coverage and mutants"><i></i>Play the clip</button></figure>
   </div></section>
 
   <!-- clip-watch.mjs -->

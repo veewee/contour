@@ -48,4 +48,6 @@ Contour Team is a server your company hosts for its pull and merge requests, wit
 
 Solo is free for personal and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Using it for your work at a company is commercial use, which that licence does not cover; Contour Team is for that.
 
+The licences of the software inside Contour are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), which the app carries too.
+
 Copyright Toon Verwerft.

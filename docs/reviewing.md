@@ -29,6 +29,8 @@ In a review of more than one language, a click on a language pill in the top bar
 
 Threads are stored with the review in `~/.contour`. Read marks live in your browser.
 
+A Redoc page committed next to an OpenAPI spec opens from the Diff in a new tab, served from the commit the review was made of, never from your working tree. It runs sandboxed, so it cannot reach Contour, and it loads Redoc's script and fonts from the internet when it was built with `redocly build-docs`.
+
 ## History of the changed lines
 
 Every analysis reads what git says about the changed members at the base: the commits that last wrote the changed lines, the commit that added each removed line, reverts by git's own "This reverts commit", how often the member changed in the year before, and the decision records in the repository (folders such as `docs/adr`, `docs/decisions` or `adr`) that name the file or the class.
@@ -39,7 +41,7 @@ The History check is the optional part that a model writes. It reads each change
 
 ## Coverage and mutants
 
-Pass the report your test run wrote and Contour marks which changed lines ran in your tests: green for ran, amber for ran with a mutant that survived, red for did not run. `contour review ... --coverage auto` finds the reports itself. [Configuration](configuration.md) says which formats and tools it reads. Contour reads the report and never runs your tests.
+Pass the report your test run wrote and Contour marks which changed lines ran in your tests: green for ran, amber for ran with a mutant that survived, red for did not run. `contour review ... --coverage auto` finds the reports itself. [Project configuration](project-configuration.md#reports) says which formats and tools it reads. Contour reads the report and never runs your tests.
 
 ## Facts for agents and scripts
 

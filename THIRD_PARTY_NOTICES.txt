@@ -1,6 +1,6 @@
 Third party notices for Contour
 
-Contour includes the software listed below, used under the licences printed with it. Contour itself is licensed under the PolyForm Noncommercial License 1.0.0, see LICENSE.md.
+Contour includes the software listed below, used under the licences printed with it. Contour itself is licensed under the PolyForm Strict License 1.0.0, see LICENSE.md.
 
 Electron and Chromium ship their own notices, LICENSE.electron.txt and LICENSES.chromium.html, next to this file in the app.
 

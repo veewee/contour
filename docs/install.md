@@ -8,7 +8,7 @@ For the story and the proposed comments you also need Claude Code installed and 
 
 1. Download the DMG for your Mac: `arm64` for Apple Silicon, `x64` for Intel.
 2. Open the DMG and drag Contour to Applications.
-3. Open Contour from Applications. The app is signed, but not by Apple yet, so macOS stops it the first time and says it cannot verify the app. Click Done, open System Settings, Privacy & Security, click Open Anyway next to the line about Contour and confirm. Contour then opens, and opens normally from then on.
+3. Open Contour from Applications. The app is signed, but not by Apple yet, so macOS stops it the first time and says it cannot verify the app. Click Done, open System Settings, Privacy & Security, click Open Anyway next to the line about Contour and confirm. Contour then opens, and opens normally from then on. If it still does not open, see [Troubleshooting](troubleshooting.md).
 
 If macOS says the app is damaged instead, which older versions did, run this once in Terminal and open it again:
 
@@ -34,7 +34,7 @@ The Linux app is newer and less tested than the Mac app. If you run into somethi
 
 ## Updates
 
-Contour checks this repository for a newer version at start and once a day, and shows it in the menu bar and in Settings, Updates, with its release notes. Click Download: the download for your system goes to Downloads and is checked against the release's checksums.
+Contour checks this repository for a newer version at start and once a day, and shows it in the menu bar and in [Settings, Updates](settings.md#updates), with its release notes. Click Download: the download for your system goes to Downloads and is checked against the release's checksums.
 
 - On a Mac, quit Contour, open the DMG and drag Contour to Applications to replace the old one.
 - On Windows, quit Contour and run the new installer.

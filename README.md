@@ -4,7 +4,7 @@ Contour turns a change in a PHP, JavaScript, TypeScript, Vue, Svelte, Twig, Pyth
 
 It runs on your own machine. The analysis only reads your projects and the reviews stay in `~/.contour`, so your code never leaves your laptop. Only the steps that use an AI (the story, the proposed comments, the History check and Conclude) send the change to the AI you chose, and they are optional. Without them you still get the map, the diff, the commits and the tests.
 
-Solo, the app you download here, is free for personal and noncommercial use, and for a self-employed developer working alone on paid client work. It needs no account. See [Licence](#licence).
+Solo, the app you download here, is free for personal and noncommercial use, and for a self-employed developer working alone on paid work. It needs no account. See [Licence](#licence).
 
 ## Download
 
@@ -48,7 +48,7 @@ Contour Team is a server your company hosts for its pull and merge requests, wit
 
 ## Licence
 
-Solo is free for personal and other noncommercial use under the [PolyForm Strict License 1.0.0](LICENSE.md), which also means you may not redistribute it or make changes to it. A self-employed individual working alone, without employees or team members, may also use it for paid work for their own clients: the licence file has that as an additional permission. Using it for your work at a company is commercial use, which the licence does not cover; Contour Team is for that.
+Solo is free for personal and other noncommercial use under the [PolyForm Strict License 1.0.0](LICENSE.md), which also means you may not redistribute it or make changes to it. A self-employed individual working alone, without employees or team members, may also use it for paid work, for their own clients or on their own products: the licence file has that as an additional permission. Using it for your work at a company is commercial use, which the licence does not cover; Contour Team is for that.
 
 The licences of the software inside Contour are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), which the app carries too.
 

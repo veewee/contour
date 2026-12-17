@@ -2,7 +2,7 @@
 
 Contour comes with a skill, `contour-review`, for Claude Code. [Instructions for your agent](agent-instructions.md) has an example of what to put in your own `CLAUDE.md` so the agent reviews at the moments you want. Install it once with `contour skills install`, which writes it to `~/.claude/skills/contour-review/`. `contour skills` lists the skills and `contour skills show contour-review` prints one. Installing again replaces a copy only while it is as Contour wrote it. When you edited it, the command names the file and leaves it alone, and `--force` overwrites it.
 
-Then paste a pull or merge request link into Claude Code. The agent finds your checkout, fetches the request, starts the review with `contour review` and gives you the link to the page. It reads the review with `contour show`, so it does not need screenshots.
+Then paste a pull or merge request link into Claude Code. The agent finds your checkout, fetches the request, starts the review with `contour review` and gives you the link to the page. It reads the review with [`contour show`](cli.md#show), so it does not need screenshots. What it reads is described in [Reviewing a change](reviewing.md).
 
 ## Questions before the review
 
@@ -16,7 +16,7 @@ Before the review starts the agent asks a few things together, and leaves out wh
 
 ## Comments
 
-`contour comments` reads and adds the comments of a review, so an agent can take part in it. The agent answers questions on a line in the thread. With `--propose` it adds a finding as a proposed comment, which you approve or decline in the viewer. Approved comments become threads on the line. The agent never posts on your behalf outside Contour without a yes from you.
+[`contour comments`](cli.md#comments) reads and adds the comments of a review, so an agent can take part in it. Contour's own proposed comments follow your [`REVIEW.md`](project-configuration.md#reviewmd). The agent answers questions on a line in the thread. With `--propose` it adds a finding as a proposed comment, which you approve or decline in the viewer. Approved comments become threads on the line. The agent never posts on your behalf outside Contour without a yes from you.
 
 A request that already has comments on GitHub, GitLab or Bitbucket gets them imported into the review, read with whatever forge access you have: MCP tools, `gh` or `glab`. Each keeps its link back to the forge, and importing again adds nothing twice.
 
@@ -32,14 +32,16 @@ Drop or paste a screenshot into a comment and the agent looks at it.
 
 ## Proof for every entry point
 
-For your own change, a review can ask for proof: it lists every route, page, command and message handler the change touches, and says which proof fits, such as a request and its response, a screenshot or video, or a command's output. The agent adds proof with `contour proof add`, and you can add it on the Proof tab. A review is started with proof asked for through the Needs proof box or `contour review --proof`.
+For your own change, a review can ask for proof: it lists every route, page, command and message handler the change touches, and says which proof fits, such as a request and its response, a screenshot or video, or a command's output. The agent adds proof with [`contour proof add`](cli.md#proof), and you can add it on the Proof tab. A review is started with proof asked for through the Needs proof box or `contour review --proof`.
 
 Each proof item shows the commit the review was at when it was added, and says when commits have come since. You can comment on a proof item, replace it or remove it.
 
 ## Draft until ready
 
-When the agent builds a change while you follow along commit by commit, the first review starts with `--draft`. The review then shows Draft until the agent marks it ready with `contour ready`, so a reviewer can tell work in progress from work to review. `contour ready --check` prints what is left before a review is done: open threads, entry points without proof and a review that is still a draft.
+When the agent builds a change while you follow along commit by commit, the first review starts with `--draft`. The review then shows Draft until the agent marks it ready with [`contour ready`](cli.md#ready), so a reviewer can tell work in progress from work to review. `contour ready --check` prints what is left before a review is done: open threads, entry points without proof and a review that is still a draft.
 
 ## Concluding
 
 The top bar says what is left: open threads, unread files, entry points without proof and failing CI. Conclude resolves the threads and drafts what goes back to the author, with a line comment for each thing the author has to act on. Change the draft until it reads right. Then your agent posts it on the pull request, after a yes from you, or you copy it.
+
+If something does not work as described here, see [Troubleshooting](troubleshooting.md).

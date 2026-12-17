@@ -28,6 +28,7 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 - [First start](docs/first-start.md): the welcome screen, the AI choice and the `contour` command.
 - [Reviewing a change](docs/reviewing.md): starting a review, the views of a review, history, coverage and mutants.
 - [Working with your agent](docs/agent.md): the review skill, comments, watch mode, proof and concluding.
+- [Instructions for your agent](docs/agent-instructions.md): an example for your `CLAUDE.md`, for any loop where an agent builds in steps.
 - [Configuration](docs/configuration.md): `contour.json`, `REVIEW.md`, coverage reports and the AI credentials.
 - [Command line](docs/cli.md): every `contour` command with its options.
 - [Troubleshooting](docs/troubleshooting.md): what goes wrong and what to do.

@@ -32,6 +32,23 @@ Threads are stored with the review in `~/.contour`. Read marks live in your brow
 
 A Redoc page committed next to an OpenAPI spec opens from the Diff in a new tab, served from the commit the review was made of, never from your working tree. It runs sandboxed, so it cannot reach Contour, and it loads Redoc's script and fonts from the internet when it was built with `redocly build-docs`.
 
+## Reading the diff
+
+The Diff has a few switches for hard to follow changes.
+
+- Changes, Whole file, Head and Base: Head shows the file as it is at head, without the removed lines and with the added ones marked, for when the diff is hard to read and you want the code as it is now.
+- A changed line marks the words that changed against the line it replaces, in the unified view and in Whole file, so in a long paragraph you see the sentence that was added.
+- Hide whitespace folds a run of changes that only touch whitespace into one line, "Whitespace only", which opens on a click. It is off by default, kept per review, and never folds a hunk with a thread or a finding on it. It does not apply to files where whitespace counts, such as YAML, Markdown and Python.
+- Wrap lines breaks long lines at the edge of the pane instead of scrolling sideways, in the unified and the split view. The choice holds for every review.
+- Cmd+click (Ctrl+click on Windows and Linux) on a variable or property goes to where it is declared, and Back returns to the line you clicked.
+- Generated files fold into one closed row that says why. A file counts as generated when your `.gitattributes` marks it `linguist-generated`, read from the target branch so a change cannot fold its own files, or, without a word from `.gitattributes`, when its first lines say so (`@generated`, `DO NOT EDIT`, `Code generated`) or it is a Jest snapshot. `-linguist-generated` unfolds a file those rules caught. Folded files are left out of what is left to read.
+
+## Dependencies
+
+In a changed `composer.json` or `package.json`, every package name opens its page on Packagist or npm, and its version opens the release the lock file resolved. When the change moved a package to another release, a row above the diff says from which release to which, with a link to compare the two on GitHub or GitLab. A private package opens its own repository. Without a lock file only the names link, because a constraint such as `^2.17` is no release. Everything comes from the files in the commit, without asking the internet.
+
+A change that only touches a lock file, as a Dependabot bump does, links what it moved: each package the lock added or moved opens its registry page, and its version the release or the compare. This works for `Cargo.lock`, `composer.lock`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`, `uv.lock`, `Pipfile.lock`, `Gemfile.lock`, `pubspec.lock`, `go.sum`, NuGet's `packages.lock.json` and `gradle.lockfile`.
+
 ## History of the changed lines
 
 Every analysis reads what git says about the changed members at the base: the commits that last wrote the changed lines, the commit that added each removed line, reverts by git's own "This reverts commit", how often the member changed in the year before, and the decision records in the repository (folders such as `docs/adr`, `docs/decisions` or `adr`) that name the file or the class.
@@ -39,6 +56,10 @@ Every analysis reads what git says about the changed members at the base: the co
 In the Diff a member with history gets a History chip beside Tests that opens the commits under its bar. `contour show <review> history` prints them.
 
 The History check is the optional part that a model writes. It reads each changed member's diff next to those facts and notes only where the change undoes or contradicts what a cited commit or decision record was there for, such as a removed guard a commit added against double charges. A note that cites a commit outside that member's history, or quotes something no commit says, is dropped. Notes show as an amber chip on the member bar, marked as a model's words, and Dismiss puts one away.
+
+## Deep review of the proposed comments
+
+The proposed comments are one model call by default. Tick Deep when you start an analysis, or pass `--propose-deep` to [`contour review`](cli.md#review), and Contour reviews from the architecture, the line level and the security angle at once, each with its full attention. It adds an angle where the change gives it something to look at: contracts and callers when existing code changed, root cause when a commit says it fixes something, tests when code changed, docs and config when those changed, and data for migrations, repositories and queries. A second pass with fresh eyes then checks every finding against the code and keeps only what it can confirm. It makes four to nine model calls where the normal review makes one, so use it on the change that deserves it.
 
 ## Coverage and mutants
 

@@ -44,8 +44,4 @@ Your settings, keys, reviews and the `contour` command stay. A version downloade
 
 If Settings says after an update that it could not open a key saved in the Keychain, paste the key again and save.
 
-## Moving from Docker
-
-Contour no longer comes as a Docker image. The app keeps reviews in `~/.contour`, as the Docker launcher did, so it shows the reviews you already have. Stop Docker first with `contour stop`, then remove the launcher's `contour` (usually `~/bin/contour`). Until you do, it comes first on your PATH, and Settings, Command line says so.
-
 Next: [first start](first-start.md).

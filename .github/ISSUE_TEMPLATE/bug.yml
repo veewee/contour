@@ -1,0 +1,32 @@
+name: Bug
+description: Something does not work as it should
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not paste your code, diffs, logs that show them, or anything from a customer. Describe what you see instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what happened and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Contour version
+      description: Settings, Updates shows it.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: macOS, Windows or Linux, and the processor.
+  - type: input
+    id: language
+    attributes:
+      label: Language of the project
+      description: For example PHP, TypeScript or Java.

@@ -26,8 +26,12 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 
 - [Install](docs/install.md): macOS, Windows and Linux, and updates.
 - [First start](docs/first-start.md): the welcome screen, the AI choice and the `contour` command.
-
-`contour help` lists every command with its options, and `contour help <command>` shows one in detail.
+- [Reviewing a change](docs/reviewing.md): starting a review, the views of a review, history, coverage and mutants.
+- [Working with your agent](docs/agent.md): the review skill, comments, watch mode, proof and concluding.
+- [Configuration](docs/configuration.md): `contour.json`, `REVIEW.md`, coverage reports and the AI credentials.
+- [Command line](docs/cli.md): every `contour` command with its options.
+- [Troubleshooting](docs/troubleshooting.md): what goes wrong and what to do.
+- [Feedback](docs/feedback.md): how to report a bug, an idea or a question.
 
 ## Feedback
 
@@ -36,5 +40,9 @@ Questions, ideas and bugs go in the [issues](https://github.com/veewee/contour/i
 ## Contour Team
 
 Contour Team is a server your company hosts for its pull and merge requests, with threads shared between reviewers. It is not available yet.
+
+## Licence
+
+Solo is free for personal and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Using it for your work at a company is commercial use, which that licence does not cover; Contour Team is for that.
 
 Copyright Toon Verwerft.

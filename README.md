@@ -2,9 +2,9 @@
 
 Contour turns a change in a PHP, JavaScript, TypeScript, Vue, Svelte, Twig, Python, Rust, Go, C#, Java, Dart, Kotlin, Swift, Ruby, C, C++ or Bash project, Makefiles, justfiles, Dockerfiles and compose files included, into a review you read in the browser: a map of the classes and components it touches, the story of what it does, the diff per commit and the tests that cover it.
 
-It runs on your own machine. The analysis only reads your projects and the reviews stay in `~/.contour`, so your code never leaves your laptop. Only the story and the proposed comments, the AI reviewer, send the change to Claude, and they are optional. Without them you still get the map, the diff, the commits and the tests.
+It runs on your own machine. The analysis only reads your projects and the reviews stay in `~/.contour`, so your code never leaves your laptop. Only the steps that use an AI (the story, the proposed comments, the History check and Conclude) send the change to the AI you chose, and they are optional. Without them you still get the map, the diff, the commits and the tests.
 
-Solo, the app on this page, is free. It needs no account and no sign up.
+Solo, the app you download here, is free for personal and noncommercial use and needs no account. See [Licence](#licence).
 
 ## Download
 

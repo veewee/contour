@@ -1,6 +1,6 @@
 # Languages
 
-Contour reads PHP, JavaScript, TypeScript, Vue, Svelte, Twig, Python, Rust, Go, C#, Java, Dart, Kotlin, Swift, Ruby, C, C++ and Bash, Makefiles, justfiles, Dockerfiles and compose files with grammars built into the app, so there is nothing to install and no build to run. A file it does not read yet still gets a plain diff review.
+Contour reads PHP, JavaScript, TypeScript, Vue, Svelte, Twig, Python, Rust, Go, C#, Java, Dart, Kotlin, Swift, Ruby, C, C++ and Bash, Makefiles, justfiles, Dockerfiles and compose files with grammars built into the app, so there is nothing to install and no build to run. A file it does not read yet still gets a plain diff review. What the review shows is described in [Reviewing a change](reviewing.md), and what you can tune per project in [Project configuration](project-configuration.md).
 
 Run `composer install` or `npm install` (or the yarn, pnpm or bun equivalent) in a project first if you can. Without `vendor/` or `node_modules/` the review still works, with fewer facts about what the packages add.
 

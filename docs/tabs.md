@@ -21,13 +21,13 @@ Every page opens in a tab of its own: a review, the projects page, a running ana
 | Shift+Cmd+T | Reopen the tab you closed last |
 | Cmd+F | Find in the window |
 
-On Windows and Linux, Ctrl takes the place of Cmd.
+On Windows and Linux, Ctrl takes the place of Cmd, except for Find next and previous, which are F3 and Shift+F3 there.
 
 Reopen Closed Tab brings back the tab at its old place and shows it. Pressing it again brings back the one before that, up to the last ten. The page loads again, so a review comes back with its comments and read marks, but not where you had scrolled to. It is in the File menu too.
 
 ## Find
 
-Cmd+F opens a find bar at the top right of the window. Enter or Cmd+G goes to the next match, Shift+Enter or Shift+Cmd+G to the previous one, the bar counts the matches, and Esc closes it. It finds text anywhere in the window. Find is in the Edit menu too.
+Cmd+F opens a find bar at the top right of the window. Enter or Cmd+G (F3 on Windows and Linux) goes to the next match, Shift+Enter or Shift+Cmd+G (Shift+F3) to the previous one, the bar counts the matches, and Esc closes it. It finds text anywhere in the window. Find is in the Edit menu too.
 
 ## In a review
 

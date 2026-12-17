@@ -5,7 +5,7 @@
 There are three ways to start one.
 
 - In the app, open a project and start a review from its start screen. Branches and commits are as fresh as the last `git fetch` in your checkout. The Fetch button on a project page runs one, with your own SSH agent, `known_hosts` and `~/.ssh/config`.
-- From the command line: `contour review <project folder> <head> <base>` starts a review on the running Contour and opens its page, for example `contour review ~/Projects/acme/shop feature/checkout main`. If Contour is not running, the command starts it.
+- From the command line: [`contour review <project folder> <head> <base>`](cli.md#review) starts a review on the running Contour and opens its page, for example `contour review ~/Projects/acme/shop feature/checkout main`. If Contour is not running, the command starts it.
 - Through your agent: paste a pull or merge request link into Claude Code and let the `contour-review` skill do the rest. See [Working with your agent](agent.md).
 
 `contour review` takes options for the comments Contour proposes (`--propose`), for the History check (`--history-check` or `--no-history-check`), for a name of your own (`--id`), and for waiting until the analysis is done (`--wait`). The [command line reference](cli.md) lists them all.
@@ -22,7 +22,7 @@ A review has these views, in the tabs at the top.
 - Story: what the change does, as flows written out step by step, and a trace that shows the code of every step one under the other. Tick Explain when you start an analysis, and the Story opens on "The change in short": what the change is about, its design and where its complexity sits, with diagrams.
 - Diff: every line one click from its context. Hover a call to peek at its code, click it to open the method. Cmd or Ctrl+click on a variable or property goes to where it is declared. A changed method shows the tests that call it.
 - Commits: the change commit by commit, with a Done button for each. When a commit rewrites an earlier one, you read the original and its fix together.
-- Tests: the tests that cover the change. Each changed test file lists its tests as new, changed or removed.
+- Tests: the tests that cover the change. Each changed test file lists its tests as new, changed or removed. [Languages](languages.md) says which languages have this.
 - Proof and Conversation: proof for each entry point of the change, and the threads on the review.
 
 In a review of more than one language, a click on a language pill in the top bar narrows the review to that language, and a second click shows every language again.
@@ -47,4 +47,6 @@ Pass the report your test run wrote and Contour marks which changed lines ran in
 
 `contour show <project folder or id> <review> [part] [subject]` prints what Contour knows of a review as compact text, for an agent that would otherwise take screenshots of the map, and for you in a terminal. Without a part it prints the summary: what changed, how big it is, and a line per part. The parts are `limits`, `map`, `symbol <name>`, `trace <Class::method>`, `files`, `order`, `commits`, `history [name]`, `story`, `tests`, `threads` and `picaisso` (the comments Contour proposes).
 
-`--json` prints the same facts as JSON, and `--mermaid` prints the map or a trace as Mermaid source. A text list stops at 100 rows and says how many it left out; `--limit 0` prints all of them. `contour help show` lists the parts and the keys of their JSON.
+`--json` prints the same facts as JSON (see [`contour show`](cli.md#show)), and `--mermaid` prints the map or a trace as Mermaid source. A text list stops at 100 rows and says how many it left out; `--limit 0` prints all of them. `contour help show` lists the parts and the keys of their JSON.
+
+Next: [working with your agent](agent.md).

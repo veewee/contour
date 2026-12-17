@@ -29,7 +29,9 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 - [Reviewing a change](docs/reviewing.md): starting a review, the views of a review, history, coverage and mutants.
 - [Working with your agent](docs/agent.md): the review skill, comments, watch mode, proof and concluding.
 - [Instructions for your agent](docs/agent-instructions.md): an example for your `CLAUDE.md`, for any loop where an agent builds in steps.
-- [Configuration](docs/configuration.md): `contour.json`, `REVIEW.md`, coverage reports and the AI credentials.
+- [Settings](docs/settings.md): the AI, the data folder, the port and the analyses at the same time.
+- [Project configuration](docs/project-configuration.md): `contour.json`, `REVIEW.md` and the rules Contour reads in a project.
+- [Languages](docs/languages.md): what Contour reads for JavaScript and TypeScript, tests and type references.
 - [Command line](docs/cli.md): every `contour` command with its options.
 - [Troubleshooting](docs/troubleshooting.md): what goes wrong and what to do.
 - [Feedback](docs/feedback.md): how to report a bug, an idea or a question.

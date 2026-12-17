@@ -24,7 +24,7 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 
 ## Documentation
 
-- [Install](docs/install.md): macOS, Windows and Linux, updates, and moving from Docker.
+- [Install](docs/install.md): macOS, Windows and Linux, and updates.
 - [First start](docs/first-start.md): the welcome screen, the AI choice and the `contour` command.
 
 `contour help` lists every command with its options, and `contour help <command>` shows one in detail.

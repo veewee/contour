@@ -27,6 +27,7 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 - [Install](docs/install.md): macOS, Windows and Linux, and updates.
 - [First start](docs/first-start.md): the welcome screen, the AI choice and the `contour` command.
 - [Reviewing a change](docs/reviewing.md): starting a review, the views of a review, history, coverage and mutants.
+- [Tabs and shortcuts](docs/tabs.md): the tabs of the app, find and the keys.
 - [Working with your agent](docs/agent.md): the review skill, comments, watch mode, proof and concluding.
 - [Instructions for your agent](docs/agent-instructions.md): an example for your `CLAUDE.md`, for any loop where an agent builds in steps.
 - [Settings](docs/settings.md): the AI, the data folder, the port and the analyses at the same time.

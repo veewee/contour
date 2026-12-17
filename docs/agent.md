@@ -14,6 +14,10 @@ Before the review starts the agent asks a few things together, and leaves out wh
 - The name the agent posts under, your first name with "'s agent" unless you name another.
 - Whether Contour should review the change as well and propose comments. That spends tokens of your subscription or router, so the agent adds it only on a yes.
 
+## Worktrees
+
+`contour review`, `contour comments`, `contour reviews` and `contour show` take a git worktree as the checkout. A review of a worktree goes to the project of its main checkout, with that checkout's other reviews, also when the worktree sits outside your projects folder. If the main repository no longer knows the folder, because of a prune or a remove, Contour says so: run `git worktree repair` in the main repository, or remove the folder.
+
 ## Comments
 
 [`contour comments`](cli.md#comments) reads and adds the comments of a review, so an agent can take part in it. Contour's own proposed comments follow your [`REVIEW.md`](project-configuration.md#reviewmd). The agent answers questions on a line in the thread. With `--propose` it adds a finding as a proposed comment, which you approve or decline in the viewer. Approved comments become threads on the line. The agent never posts on your behalf outside Contour without a yes from you.

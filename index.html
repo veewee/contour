@@ -306,6 +306,36 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <button class="play" type="button" aria-label="Play the clip: A changed method with its calls, tests, trace and users, one click each"><i></i>Play the clip</button></figure>
   </div></section>
 
+  <!-- clip-order.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Order</span>
+      <h2>A big change, in the order to read it</h2>
+      <ol class="steps"><li>Risk first puts migrations, payments, access rules and CI up front, where a mistake costs most</li><li>Foundation first reads the code that is used before the code that uses it, each test under what it covers</li><li>Tests first starts from what the change promises, and Use case first follows the flows of the story</li><li>Next unread marks a file read and opens the next one</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-order.mp4" data-label="Reading a change of 26 files in four orders: risk, foundation, tests and use case" aria-label="Order list of a change, Foundation first">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span>Commits</span><span class="on">Diff</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A list of files in Foundation first order, with the reason under each file and its test beneath it">
+        <g font-size="11">
+          <rect x="14" y="12" width="150" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="26" y="28" fill="var(--tx)">Foundation first</text>
+          <rect x="474" y="12" width="112" height="24" rx="4" fill="var(--blue)"/><text x="490" y="28" fill="#fff">Next unread</text>
+          <text x="14" y="62" fill="var(--mut)" font-size="10">CALLED BY THE REST</text>
+          <rect x="0" y="72" width="600" height="44" fill="var(--sel)"/>
+          <text x="14" y="90" fill="var(--tx)">1  Money.php</text><text x="540" y="90" fill="var(--green)">+62</text>
+          <text x="32" y="106" fill="var(--tx2)">Used by RefundController, Order and 2 more</text>
+          <text x="32" y="140" fill="var(--tx)">2  MoneyTest.php</text><text x="540" y="140" fill="var(--green)">+22</text>
+          <text x="50" y="156" fill="var(--tx2)">Tests Money</text>
+          <text x="14" y="190" fill="var(--mut)" font-size="10">IN THE MIDDLE</text>
+          <text x="14" y="214" fill="var(--tx)">3  Refund.php</text><text x="540" y="214" fill="var(--green)">+32</text>
+          <text x="32" y="230" fill="var(--tx2)">Used by OrderRefunded, RefundOrder and 1 more</text>
+          <text x="14" y="258" fill="var(--tx)">4  Order.php</text><text x="540" y="258" fill="var(--green)">+37</text>
+          <text x="32" y="274" fill="var(--tx2)">Used by PruneOrders, OrderPlaced and 7 more</text>
+        </g>
+      </svg>
+      <button class="play" type="button" aria-label="Play the clip: Reading a change in four orders"><i></i>Play the clip</button></figure>
+  </div></section>
+
   <!-- clip-commits.mjs and clip-commits-story.mjs -->
   <section class="clip"><div class="wrap clip-grid">
     <div class="clip-text">

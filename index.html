@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour</title>
+<meta name="description" content="Contour shows what a pull request does and how it fits together: a map of the change, the story of each flow, the diff per commit, the tests and the history behind every line. It runs on your own machine.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the app's own board. A navy hero carrying the logo's rings and amber point, then one row per demo clip: a short claim, its steps, and the clip in a Contour window. */
+:root {
+  --navy: #0F1B2D; --teal: #3BC4A6; --amber: #F2A541;
+  --page: #e9e9ea; --board: #fbfbfc; --surf: #ffffff; --panel: #f5f5f6;
+  --line: #e7e7e9; --hair: #dddde0;
+  --tx: #2b2d34; --tx2: #585b64; --mut: #83868d;
+  --blue: #4078f2; --green: #50a14f; --red: #e45649; --amb: #b4780c; --purple: #8b4a9e;
+  --addbg: #f0f8f0; --delbg: #fdf0ef; --sel: #e8effd; --selbd: #bcd0f8;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #1b1c1f; --board: #222326; --surf: #28292d; --panel: #1f2023;
+    --line: #37393e; --hair: #3f4147; --tx: #e1e3e8; --tx2: #acafb7; --mut: #8e9199;
+    --blue: #74ade8; --green: #7ec489; --red: #e07b80; --amb: #dfc184; --purple: #c18adb;
+    --addbg: #313a37; --delbg: #3c3236; --sel: #333b47; --selbd: #405369; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #1b1c1f; --board: #222326; --surf: #28292d; --panel: #1f2023;
+  --line: #37393e; --hair: #3f4147; --tx: #e1e3e8; --tx2: #acafb7; --mut: #8e9199;
+  --blue: #74ade8; --green: #7ec489; --red: #e07b80; --amb: #dfc184; --purple: #c18adb;
+  --addbg: #313a37; --delbg: #3c3236; --sel: #333b47; --selbd: #405369; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img, video { max-width: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--tx); font: 16px/1.55 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; letter-spacing: -.015em; line-height: 1.12; }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 600; }
+.mono { font-family: var(--mono); }
+.btn { display: inline-flex; align-items: center; font: 600 .95rem var(--sans); padding: 10px 18px; border-radius: 6px; border: 1px solid transparent; background: var(--blue); color: #fff; text-decoration: none; cursor: pointer; }
+.btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* hero */
+.hero { background: var(--navy); color: #e8eef5; position: relative; overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
+.hero-rings { position: absolute; right: -140px; top: -90px; width: 720px; max-width: none; opacity: .9; pointer-events: none; }
+.nav { position: relative; display: flex; justify-content: space-between; align-items: center; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: #fff; text-decoration: none; }
+.hero-body { position: relative; display: grid; gap: 22px; padding-block: 56px 72px; max-width: 640px; }
+.hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 700; color: #fff; }
+.hero p { font-size: 1.15rem; color: #b9c6d6; max-width: 46ch; }
+.hero .btn { background: var(--teal); color: var(--navy); justify-self: start; }
+.hero .nav-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+.hero .nav-btn:hover { border-color: var(--teal); color: var(--teal); }
+#topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* clip rows */
+.clips { display: grid; gap: 0; }
+.clip { padding-block: 72px; border-bottom: 1px solid var(--hair); }
+.clip-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 48px; align-items: center; }
+.clip:nth-child(even) .clip-text { order: 2; }
+.clip-text { display: grid; gap: 18px; min-width: 0; }
+.tag { font: 500 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--tx2); }
+.steps li::before { content: counter(s); font: 600 .75rem/22px var(--mono); width: 22px; height: 22px; text-align: center; border-radius: 50%; background: var(--surf); border: 1px solid var(--hair); color: var(--tx); }
+
+/* contour window */
+.win { background: var(--board); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; box-shadow: 0 18px 50px -28px rgba(15,27,45,.5); min-width: 0; position: relative; }
+.win-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surf); border-bottom: 1px solid var(--line); font: .74rem var(--mono); color: var(--mut); overflow: hidden; white-space: nowrap; }
+.win-bar b { color: var(--tx); font-weight: 500; }
+.win-tabs { display: flex; gap: 2px; padding: 0 10px; background: var(--surf); border-bottom: 1px solid var(--line); font-size: .78rem; overflow: hidden; }
+.win-tabs span { padding: 7px 10px; color: var(--mut); border-bottom: 2px solid transparent; white-space: nowrap; }
+.win-tabs span.on { color: var(--tx); border-color: var(--blue); font-weight: 600; }
+.win svg { display: block; width: 100%; height: auto; }
+.has-clip { cursor: pointer; }
+.has-clip:hover { box-shadow: 0 22px 60px -24px rgba(15,27,45,.65); }
+.has-clip:hover .play { background: var(--navy); }
+button.play { border: 0; cursor: pointer; font: 500 .8rem var(--mono); padding: 8px 14px 8px 10px; }
+.lightbox { border: 0; padding: 0; background: transparent; width: min(1400px, 94vw); max-width: none; max-height: 94vh; }
+.lightbox::backdrop { background: rgba(10,16,26,.86); }
+.lightbox video { display: block; width: 100%; max-height: 88vh; border-radius: 10px; background: #000; }
+.lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #e8eef5; font-size: .9rem; padding: 0 2px 10px; }
+.lightbox-bar button { font: 600 .85rem var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.win svg text { font-family: var(--mono); }
+.play { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; font: 500 .75rem var(--mono); color: #fff; background: rgba(15,27,45,.82); padding: 6px 12px 6px 8px; border-radius: 99px; }
+.play i { width: 0; height: 0; border-left: 9px solid var(--amber); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 4px; }
+
+/* languages: one claim, a moving band of names, and what reading a language gives you */
+.langs { padding-block: 72px 24px; display: grid; gap: 28px; }
+.langs-head { display: grid; gap: 12px; max-width: 640px; }
+.langs-head p { color: var(--tx2); }
+.marquee { position: relative; overflow: hidden; padding-block: 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; gap: 10px; width: max-content; animation: marquee 70s linear infinite; }
+.marquee:hover .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
+.marquee-track span { font: 500 .95rem var(--mono); padding: 8px 16px; border-radius: 99px; background: var(--surf); border: 1px solid var(--line); white-space: nowrap; }
+.marquee-track span:nth-child(3n+2) { border-color: var(--teal); }
+.marquee-track span:nth-child(5n+4) { border-color: var(--amber); }
+@keyframes marquee { to { transform: translateX(calc(-50% - 5px)); } }
+.marquee-toggle { justify-self: end; margin-top: -22px; font: 500 .74rem var(--mono); color: var(--mut); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.marquee-toggle:hover { color: var(--tx); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee-track [aria-hidden], .marquee-toggle { display: none; }
+}
+.reads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.read { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.read svg { width: 72px; height: 44px; margin-bottom: 4px; }
+.read h3 { font-size: 1rem; font-weight: 600; }
+.read p { color: var(--tx2); font-size: .94rem; }
+
+/* facts strip */
+.facts { padding-block: 40px 64px; }
+.fact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.fact { background: var(--surf); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fact h3 { font-size: 1rem; font-weight: 600; }
+.fact p { color: var(--tx2); font-size: .94rem; }
+
+/* plans and waitlist */
+.join { background: var(--navy); color: #e8eef5; padding-block: 72px; }
+.join-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+.dl { display: grid; gap: 8px; margin-top: 6px; }
+.dl-btn { justify-content: space-between; background: transparent; border-color: rgba(255,255,255,.25); color: #fff; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a:not(.btn) { color: #fff; text-decoration: none; font-size: .92rem; opacity: .85; }
+.nav-links a:not(.btn):hover { color: var(--teal); opacity: 1; }
+.all-dl, .foot-links { font-size: .82rem; }
+.all-dl { margin: 12px 0 0; color: #8fa3ab; }
+.all-dl a { color: var(--teal); }
+.foot-links a { margin-left: 14px; color: inherit; }
+.dl-btn small { font: .74rem var(--mono); color: #8fa3ab; }
+.dl-btn.mine { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+.dl-btn.mine small { color: var(--navy); opacity: .7; }
+.draft.dark { color: #8fa3ab; }
+.sponsor { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
+.sponsor p { margin: 0; flex: 1 1 220px; color: #c6d3d8; font-size: .9rem; }
+.sponsor-btn { background: transparent; border-color: var(--amber); color: var(--amber); }
+.sponsor-btn:hover { background: var(--amber); color: var(--navy); }
+.form-lede { font-size: .9rem; color: var(--tx2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plan form { margin-top: 8px; }
+.plan { border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.plan.team { border-color: var(--teal); }
+.plan h3 { font-size: 1.1rem; color: #fff; }
+.plan .price { font: 600 1.6rem var(--sans); color: #fff; }
+.plan ul { margin: 0; padding-left: 18px; color: #b9c6d6; font-size: .94rem; display: grid; gap: 4px; }
+.plan .status { font: .72rem var(--mono); color: var(--amber); }
+form { background: var(--surf); color: var(--tx); border-radius: 10px; padding: 24px; display: grid; gap: 12px; min-width: 0; }
+form h3 { font-size: 1.1rem; }
+label { display: grid; gap: 4px; font-size: .86rem; font-weight: 500; }
+input, select { font: inherit; padding: 9px 11px; border: 1px solid var(--hair); border-radius: 6px; background: var(--board); color: var(--tx); width: 100%; }
+#wl-msg { font-size: .88rem; }
+.draft { font: .72rem var(--mono); color: var(--mut); }
+footer { padding-block: 24px; font-size: .82rem; color: var(--mut); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 880px) {
+  .clip-grid, .join-grid, .fact-grid { grid-template-columns: 1fr; gap: 28px; }
+  .reads { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .clip:nth-child(even) .clip-text { order: 0; }
+  .clip { padding-block: 52px; }
+  .hero-rings { width: 480px; right: -220px; top: -40px; opacity: .45; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ring" d="M20 60 C20 30 50 14 78 22 C100 28 108 52 100 74 C92 96 60 104 40 96 C24 90 20 76 20 60 Z"/>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--mut)"/></marker>
+  </defs>
+</svg>
+
+<header class="hero">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <svg class="hero-rings" viewBox="0 0 120 120" fill="none" stroke="var(--teal)" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(64 60) scale(1.9) translate(-64 -60)" stroke-width=".35" opacity=".25"><use href="#ring"/></g>
+    <g transform="translate(64 60) scale(1.55) translate(-64 -60)" stroke-width=".45" opacity=".35"><use href="#ring"/></g>
+    <g transform="translate(64 60) scale(1.25) translate(-64 -60)" stroke-width=".6" opacity=".5"><use href="#ring"/></g>
+    <use href="#ring" stroke-width=".9" opacity=".7"/>
+    <g transform="translate(64 60) scale(.7) translate(-64 -60)" stroke-width="1.3" opacity=".85"><use href="#ring"/></g>
+    <g transform="translate(66 60) scale(.42) translate(-66 -60)" stroke-width="2.2"><use href="#ring"/></g>
+    <circle cx="68" cy="58" r="2.6" fill="var(--amber)" stroke="none"/>
+  </svg>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <svg width="28" height="28" viewBox="0 0 120 120" fill="none" stroke="var(--teal)" stroke-linecap="round" stroke-width="6" aria-hidden="true"><use href="#ring"/><g transform="translate(64 60) scale(.7) translate(-64 -60)"><use href="#ring" stroke-width="8.5"/></g><g transform="translate(66 60) scale(.42) translate(-66 -60)"><use href="#ring" stroke-width="14"/></g><circle cx="68" cy="58" r="7" fill="var(--amber)" stroke="none"/></svg>
+        Contour
+      </a>
+      <span class="nav-links">
+        <a href="https://github.com/veewee/contour/tree/main/docs">Docs</a>
+        <a href="https://github.com/veewee/contour/issues">Issues</a>
+        <a class="btn nav-btn" href="#download">Download</a>
+      </span>
+    </nav>
+    <div class="hero-body" id="top">
+      <h1>Pull requests, easy to follow</h1>
+      <p>Bloated pull requests, a queue of reviews, code nobody explained. Contour shows what a change does and how it fits together, so you don't have to hold it all in your head.</p>
+      <a class="btn" href="#download">Download for free</a>
+    </div>
+  </div>
+</header>
+
+<main class="clips">
+  <!-- clip-map.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Map</span>
+      <h2>See the shape of a change before the lines</h2>
+      <ol class="steps"><li>A 21 file change, drawn as a map by layer</li><li>Click a class: everything it touches lights up</li><li>Open the lens on any class</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-map.mp4" data-label="The map of a change, by layer" aria-label="Map tab of a review">
+      <div class="win-bar"><b>acme-user-api</b> feature/user-crud &larr; main</div>
+      <div class="win-tabs"><span class="on">Map</span><span>Story</span><span>Diff</span><span>Commits</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Classes in three layers with the selected class and its links highlighted">
+        <g font-size="10" fill="var(--mut)"><text x="16" y="30">CONTROLLER</text><text x="16" y="128">APPLICATION</text><text x="16" y="226">DOMAIN</text></g>
+        <g stroke="var(--line)"><line x1="16" y1="92" x2="584" y2="92"/><line x1="16" y1="190" x2="584" y2="190"/></g>
+        <g font-size="11">
+          <rect x="120" y="20" width="140" height="40" rx="5" fill="var(--surf)" stroke="var(--hair)"/><text x="132" y="44" fill="var(--tx2)">UserController</text>
+          <rect x="290" y="20" width="160" height="40" rx="5" fill="var(--sel)" stroke="var(--blue)" stroke-width="1.6"/><text x="302" y="44" fill="var(--tx)">RegisterUserAction</text>
+          <rect x="120" y="118" width="150" height="40" rx="5" fill="var(--surf)" stroke="var(--hair)" opacity=".5"/><text x="132" y="142" fill="var(--mut)" opacity=".6">UpdateUserHandler</text>
+          <rect x="290" y="118" width="160" height="40" rx="5" fill="var(--sel)" stroke="var(--blue)" stroke-width="1.6"/><text x="302" y="142" fill="var(--tx)">RegisterUserHandler</text>
+          <rect x="470" y="118" width="110" height="40" rx="5" fill="var(--surf)" stroke="var(--hair)" opacity=".5"/><text x="482" y="142" fill="var(--mut)" opacity=".6">UserPayload</text>
+          <rect x="200" y="216" width="100" height="40" rx="5" fill="var(--sel)" stroke="var(--blue)" stroke-width="1.6"/><text x="212" y="240" fill="var(--tx)">User</text>
+          <rect x="330" y="216" width="170" height="40" rx="5" fill="var(--sel)" stroke="var(--blue)" stroke-width="1.6"/><text x="342" y="240" fill="var(--tx)">UserRepository</text>
+        </g>
+        <g stroke="var(--blue)" stroke-width="1.4" fill="none" marker-end="url(#ah)"><path d="M370 60 V116"/><path d="M350 158 L270 214"/><path d="M400 158 L410 214"/></g>
+        <g stroke="var(--hair)" stroke-width="1.2" fill="none" opacity=".6"><path d="M190 60 V116"/><path d="M450 138 H468"/></g>
+        <text x="16" y="286" font-size="10" fill="var(--mut)"><tspan fill="var(--green)">+412</tspan> <tspan fill="var(--red)">-37</tspan>  21 files  9 classes</text>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: The map of a change, by layer"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <!-- clip-trace.mjs and clip-laravel-story.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Story and trace</span>
+      <h2>Every flow in the change, written as a story</h2>
+      <ol class="steps"><li>A customer posts an order to OrderController</li><li>It queues PlaceOrder, which fires OrderPlaced</li><li>Trace it: the code of every step, one under the other</li><li>Tick Explain and the story opens on "The change in short": what it is about, its design and where its complexity sits, with diagrams drawn from the calls</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-story.mp4" data-label="The story of a Laravel change, traced step by step" aria-label="Trace of one flow">
+      <div class="win-bar"><b>acme-laravel</b> feature/orders &larr; main</div>
+      <div class="win-tabs"><span>Map</span><span class="on">Story</span><span>Diff</span><span>Commits</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Story steps on the left, the traced code on the right">
+        <rect x="0" y="0" width="210" height="300" fill="var(--panel)"/>
+        <g font-size="10.5">
+          <text x="16" y="28" fill="var(--mut)">STORE A NEW ORDER</text>
+          <g><rect x="10" y="40" width="190" height="34" rx="4" fill="var(--sel)" stroke="var(--selbd)"/><text x="20" y="61" fill="var(--tx)">1  OrderController::store</text></g>
+          <text x="20" y="98" fill="var(--tx2)">2  PlaceOrder::handle</text>
+          <text x="20" y="128" fill="var(--tx2)">3  OrderPlaced</text>
+          <text x="20" y="158" fill="var(--tx2)">4  SendOrderConfirmation</text>
+        </g>
+        <g font-size="11">
+          <rect x="226" y="20" width="360" height="22" rx="3" fill="var(--surf)" stroke="var(--line)"/><text x="236" y="35" fill="var(--tx)">OrderController::store()</text>
+          <text x="236" y="62" fill="var(--purple)">public function <tspan fill="var(--blue)">store</tspan><tspan fill="var(--tx)">(StoreOrderRequest $r)</tspan></text>
+          <rect x="226" y="70" width="360" height="18" fill="var(--addbg)"/><text x="244" y="83" fill="var(--tx)">PlaceOrder::dispatch($r-&gt;validated());</text>
+          <text x="244" y="104" fill="var(--purple)">return <tspan fill="var(--tx)">redirect()-&gt;route('orders.index');</tspan></text>
+          <rect x="226" y="126" width="360" height="22" rx="3" fill="var(--surf)" stroke="var(--line)"/><text x="236" y="141" fill="var(--tx)">PlaceOrder::handle()</text>
+          <rect x="226" y="154" width="360" height="18" fill="var(--addbg)"/><text x="244" y="167" fill="var(--tx)">$order = Order::create($this-&gt;data);</text>
+          <rect x="226" y="174" width="360" height="18" fill="var(--addbg)"/><text x="244" y="187" fill="var(--tx)">OrderPlaced::dispatch($order);</text>
+          <rect x="226" y="212" width="360" height="22" rx="3" fill="var(--surf)" stroke="var(--line)"/><text x="236" y="227" fill="var(--tx)">SendOrderConfirmation::handle()</text>
+          <text x="244" y="254" fill="var(--tx2)">$event-&gt;order-&gt;markConfirmed();</text>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: The story of a Laravel change, traced step by step"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <!-- clip-diff.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Diff</span>
+      <h2>Every line one click from its context</h2>
+      <ol class="steps"><li>Hover a call to peek at its code, click it to open the method and come back</li><li>Open a method's tests inline and read the case that covers it</li><li>Trace the flow, or open Focus to see who uses the class, inside and outside the change</li><li>Cmd or Ctrl+click a variable or property to jump to where it is declared</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-diff.mp4" data-label="A changed method with its calls, tests, trace and users, one click each" aria-label="Diff with a peek at a called method">
+      <div class="win-bar"><b>RegisterUserHandler.php</b> 3 of 9 read</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Diff lines with a peek window open under a call">
+        <g font-size="11">
+          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RegisterUserHandler::__invoke()</text>
+          <text x="420" y="26" fill="var(--blue)">Trace  Focus  Tests 3</text>
+          <g fill="var(--mut)"><text x="14" y="54">41</text><text x="14" y="74">42</text><text x="14" y="94">43</text><text x="14" y="214">44</text><text x="14" y="234">45</text></g>
+          <text x="60" y="54" fill="var(--tx2)">$email = strtolower($command-&gt;email);</text>
+          <rect x="44" y="62" width="556" height="18" fill="var(--addbg)"/><text x="60" y="75" fill="var(--tx)">if ($this-&gt;users-&gt;<tspan fill="var(--blue)" text-decoration="underline">existsByEmail</tspan>($email)) {</text>
+          <rect x="44" y="82" width="556" height="18" fill="var(--addbg)"/><text x="76" y="95" fill="var(--tx)">throw EmailAlreadyRegistered::for($email);</text>
+          <rect x="70" y="106" width="430" height="88" rx="6" fill="var(--surf)" stroke="var(--selbd)"/>
+          <text x="84" y="126" fill="var(--mut)" font-size="10">DoctrineUserRepository::existsByEmail()</text>
+          <text x="84" y="148" fill="var(--purple)">return <tspan fill="var(--tx)">$this-&gt;em-&gt;getRepository(User::class)</tspan></text>
+          <text x="100" y="166" fill="var(--tx)">-&gt;count(['email' =&gt; $email]) &gt; 0;</text>
+          <rect x="44" y="202" width="556" height="18" fill="var(--addbg)"/><text x="60" y="215" fill="var(--tx)">}</text>
+          <rect x="44" y="222" width="556" height="18" fill="var(--delbg)"/><text x="60" y="235" fill="var(--tx)">$user = new User($command-&gt;email);</text>
+          <g font-size="10.5"><rect x="400" y="258" width="186" height="26" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="410" y="275" fill="var(--tx2)"><tspan fill="var(--tx)">j</tspan> next file   <tspan fill="var(--tx)">k</tspan> previous</text></g>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: A changed method with its calls, tests, trace and users, one click each"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <!-- clip-commits.mjs and clip-commits-story.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Commits</span>
+      <h2>A commit history is a story too</h2>
+      <ol class="steps"><li>Read commit by commit, then press Done</li><li>This one rewrites commit 2</li><li>Read the original and its fix together</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-commits-story.mp4" data-label="Reading a pull request commit by commit" aria-label="Commit strip with two commits compared">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; feature/orders  7 commits</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span>Diff</span><span class="on">Commits</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Seven commits in a strip, commit 2 and 6 selected">
+        <g font-size="11">
+          <line x1="40" y1="56" x2="560" y2="56" stroke="var(--hair)" stroke-width="2"/>
+          <g fill="var(--green)"><circle cx="40" cy="56" r="7"/></g>
+          <circle cx="127" cy="56" r="9" fill="var(--blue)"/>
+          <g fill="var(--surf)" stroke="var(--hair)" stroke-width="2"><circle cx="213" cy="56" r="7"/><circle cx="300" cy="56" r="7"/><circle cx="387" cy="56" r="7"/><circle cx="560" cy="56" r="7"/></g>
+          <circle cx="473" cy="56" r="9" fill="var(--blue)"/>
+          <g fill="var(--mut)" font-size="10"><text x="36" y="84">1</text><text x="123" y="84" fill="var(--blue)">2</text><text x="209" y="84">3</text><text x="296" y="84">4</text><text x="383" y="84">5</text><text x="469" y="84" fill="var(--blue)">6</text><text x="556" y="84">7</text></g>
+          <path d="M473 40 C420 10 180 10 127 40" fill="none" stroke="var(--amb)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+          <text x="248" y="22" fill="var(--amb)" font-size="10">6 rewrites lines of 2</text>
+          <rect x="16" y="110" width="278" height="170" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <rect x="306" y="110" width="278" height="170" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="28" y="132" fill="var(--tx)">2  Refund an order</text><text x="318" y="132" fill="var(--tx)">6  Refund at most the total</text>
+          <rect x="16" y="146" width="278" height="18" fill="var(--addbg)"/><text x="28" y="159" fill="var(--tx)">$refund = Refund::for($order,</text>
+          <rect x="16" y="166" width="278" height="18" fill="var(--addbg)"/><text x="40" y="179" fill="var(--tx)">$amount);</text>
+          <rect x="306" y="146" width="278" height="18" fill="var(--delbg)"/><text x="318" y="159" fill="var(--tx)">$amount);</text>
+          <rect x="306" y="166" width="278" height="18" fill="var(--addbg)"/><text x="318" y="179" fill="var(--tx)">min($amount, $order-&gt;total));</text>
+          <text x="28" y="262" fill="var(--green)" font-size="10">Done</text><text x="318" y="262" fill="var(--mut)" font-size="10">Next commit  u</text>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: Reading a pull request commit by commit"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <!-- clip-history.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">History</span>
+      <h2>Don't make the same mistakes again</h2>
+      <ol class="steps"><li>Every changed line shows the commit that last wrote it, and why</li><li>Reverts and the decision records that name the class show up next to it</li><li>The History check warns when a change undoes what an earlier commit fixed</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-history.mp4" data-label="A change that removes a lock, with the commits, the decision record and the history note behind it" aria-label="A changed method with its history and a history note">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; feature/orders</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Diff of a method with a removed row lock, the commit that added it, and an amber history note">
+        <g font-size="11">
+          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RefundOrder::handle()</text>
+          <rect x="354" y="15" width="70" height="15" rx="7" fill="var(--surf)" stroke="var(--hair)"/><text x="362" y="26" fill="var(--tx2)" font-size="9.5">History 4</text>
+          <rect x="432" y="15" width="92" height="15" rx="7" fill="var(--amber)" opacity=".25"/><text x="440" y="26" fill="var(--amb)" font-size="9.5">1 history note</text>
+          <text x="536" y="26" fill="var(--green)" font-size="10">Tests 2</text>
+          <rect x="0" y="44" width="600" height="18" fill="var(--delbg)"/><text x="60" y="57" fill="var(--tx)">$refund = Refund::whereKey($id)-&gt;lockForUpdate()</text><text x="470" y="57" fill="var(--mut)" font-size="10">added in 003a3c3</text>
+          <rect x="0" y="64" width="600" height="18" fill="var(--delbg)"/><text x="76" y="77" fill="var(--tx)">-&gt;first();</text>
+          <rect x="0" y="84" width="600" height="18" fill="var(--delbg)"/><text x="60" y="97" fill="var(--tx)">if ($refund-&gt;isRefunded()) {</text>
+          <text x="60" y="117" fill="var(--tx2)">$gateway-&gt;refund($this-&gt;refund-&gt;order, ...);</text>
+          <rect x="16" y="132" width="568" height="70" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="30" y="152" fill="var(--mut)" font-size="10">003a3c3  and docs/adr/0003-a-refund-is-paid-back-once.md</text>
+          <text x="30" y="172" fill="var(--tx)">Reads the refund again under a row lock before it pays:</text>
+          <text x="30" y="190" fill="var(--tx2)" font-size="10.5">a retried job ran on two workers and paid the customer back twice</text>
+          <rect x="16" y="212" width="568" height="74" rx="6" fill="var(--surf)" stroke="var(--amber)" stroke-dasharray="5 3"/>
+          <text x="30" y="232" fill="var(--amb)" font-size="10">HISTORY NOTE  written by a model, cites 003a3c3</text>
+          <text x="30" y="252" fill="var(--tx)">This removes the row lock 003a3c3 added against paying</text>
+          <text x="30" y="270" fill="var(--tx)">a refund back twice when the job is retried.</text>
+          <text x="520" y="270" fill="var(--mut)" font-size="10">Dismiss</text>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: the history of a changed method"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <!-- clip-review.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Tests and proposed comments</span>
+      <h2>Your review, with a second pair of eyes</h2>
+      <ol class="steps"><li>Every changed method shows the tests that call it</li><li>Each changed test file lists its tests as new, changed or removed, in PHP, TypeScript and twelve more languages</li><li>Contour reviews the change and proposes comments. You approve or decline</li><li>Approved comments become threads on the line</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-review.mp4" data-label="The tests of a method and Contour proposing comments" aria-label="Tests and a proposed comment">
+      <div class="win-bar"><b>acme-user-api</b> feature/user-payload-validation</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 2</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A test list under a method and a proposed finding with approve and decline">
+        <g font-size="11">
+          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RegisterUserHandler::__invoke()</text><text x="470" y="26" fill="var(--green)">Tests 3</text>
+          <rect x="16" y="44" width="568" height="86" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <circle cx="34" cy="66" r="4" fill="var(--green)"/><text x="46" y="70" fill="var(--tx)">It registers a user with a lower case email</text>
+          <circle cx="34" cy="90" r="4" fill="var(--green)"/><text x="46" y="94" fill="var(--tx)">An email cannot be registered twice</text>
+          <circle cx="34" cy="114" r="4" fill="var(--green)"/><text x="46" y="118" fill="var(--tx)">An email cannot be registered twice in another case</text>
+          <rect x="16" y="146" width="568" height="134" rx="6" fill="var(--surf)" stroke="var(--purple)" stroke-dasharray="5 3"/>
+          <text x="32" y="170" fill="var(--purple)" font-size="10">CONTOUR PROPOSES  major</text>
+          <text x="32" y="194" fill="var(--tx)">existsByEmail() runs before the lower case is stored,</text>
+          <text x="32" y="212" fill="var(--tx)">so two requests at once can still register the email twice.</text>
+          <text x="32" y="230" fill="var(--mut)" font-size="10">RegisterUserHandler.php  lines 42 to 44</text>
+          <rect x="32" y="244" width="76" height="24" rx="4" fill="var(--blue)"/><text x="46" y="260" fill="#fff">Approve</text>
+          <rect x="118" y="244" width="76" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="132" y="260" fill="var(--tx2)">Decline</text>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: The tests of a method and Contour proposing comments"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Coverage and mutants</span>
+      <h2>See which changed lines your tests really check</h2>
+      <ol class="steps"><li>Pass the report your test run wrote, or let Contour find it: PHPUnit, Infection, Stryker, Jest and Vitest</li><li>Each changed line gets a mark: green ran, amber ran but a mutant survived, red did not run</li><li>Click the count on a file, class or method to read its mutants, as the line was and as the mutant changed it</li></ol>
+      <p style="color:var(--mut);margin:14px 0 0">Contour reads the report. It never runs your tests.</p>
+    </div>
+    <figure class="win" style="margin:0" aria-label="Diff with coverage marks and a surviving mutant">
+      <div class="win-bar"><b>acme-user-api</b> feature/user-payload-validation</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 2</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Six changed lines: four ran, one ran with a surviving mutant, one did not run, and the mutant that survived">
+        <g font-size="11">
+          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RegisterUserHandler::__invoke()</text><text x="450" y="26" fill="var(--green)">5/6 ran</text><text x="510" y="26" fill="var(--amb)">1 survived</text>
+          <rect x="16" y="46" width="4" height="16" fill="var(--green)"/><text x="30" y="58" fill="var(--mut)">41</text><text x="62" y="58" fill="var(--tx)">$name = trim($command-&gt;name);</text>
+          <rect x="0" y="68" width="600" height="22" fill="var(--sel)"/>
+          <rect x="16" y="68" width="4" height="16" fill="var(--amb)"/><text x="30" y="80" fill="var(--mut)">42</text><text x="62" y="80" fill="var(--tx)">if (strlen($name) &lt; 2) {</text>
+          <rect x="16" y="90" width="4" height="16" fill="var(--red)"/><text x="30" y="102" fill="var(--mut)">43</text><text x="78" y="102" fill="var(--tx)">throw new InvalidName();</text>
+          <rect x="16" y="112" width="4" height="16" fill="var(--green)"/><text x="30" y="124" fill="var(--mut)">44</text><text x="62" y="124" fill="var(--tx)">$email = strtolower($command-&gt;email);</text>
+          <rect x="16" y="134" width="4" height="16" fill="var(--green)"/><text x="30" y="146" fill="var(--mut)">45</text><text x="62" y="146" fill="var(--tx)">$this-&gt;users-&gt;save(new User($name, $email));</text>
+          <rect x="16" y="156" width="4" height="16" fill="var(--green)"/><text x="30" y="168" fill="var(--mut)">46</text><text x="62" y="168" fill="var(--tx)">return $email;</text>
+          <rect x="16" y="190" width="568" height="92" rx="6" fill="var(--surf)" stroke="var(--amb)" stroke-dasharray="5 3"/>
+          <text x="32" y="212" fill="var(--amb)" font-size="10">MUTANT SURVIVED  line 42</text>
+          <text x="32" y="234" fill="var(--tx2)">was  <tspan fill="var(--tx)">strlen($name) &lt; 2</tspan></text>
+          <text x="32" y="252" fill="var(--tx2)">now  <tspan fill="var(--tx)">strlen($name) &lt;= 2</tspan></text>
+          <text x="32" y="272" fill="var(--mut)" font-size="10">The tests run this line and none of them noticed the change.</text>
+        </g>
+      </svg>
+    </figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Your project's rules</span>
+      <h2>Hold every change to what your team decided</h2>
+      <ol class="steps"><li>Proposed comments check the change against your ADRs and agent rules, such as CLAUDE.md and AGENTS.md</li><li>A decision worth keeping that nobody wrote down yet is pointed out, with where it belongs</li><li>A review comment that could be a rule comes back as one: apply it, or keep it a one time comment</li></ol>
+    </div>
+    <figure class="win" style="margin:0" aria-label="A proposed comment that quotes an ADR, and a thread that offers a rule">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 3</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A major finding against ADR 0007 on money as integer cents, and a thread where a comment becomes a rule with apply and one time choices">
+        <g font-size="11">
+          <rect x="16" y="14" width="568" height="118" rx="6" fill="var(--surf)" stroke="var(--purple)" stroke-dasharray="5 3"/>
+          <text x="32" y="38" fill="var(--purple)" font-size="10">CONTOUR PROPOSES  major  against an ADR</text>
+          <text x="32" y="62" fill="var(--tx)">The refund amount is a float here, while docs/adr/0007</text>
+          <text x="32" y="80" fill="var(--tx)">says money is kept as integer cents.</text>
+          <rect x="32" y="92" width="400" height="22" rx="3" fill="var(--panel)"/>
+          <text x="42" y="107" fill="var(--tx2)" font-size="10.5">"Amounts are integer cents, never floats."  0007, line 12</text>
+          <rect x="16" y="146" width="568" height="140" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="32" y="170" fill="var(--tx)">Toon</text>
+          <text x="32" y="188" fill="var(--tx2)">A controller should never take a repository.</text>
+          <text x="32" y="214" fill="var(--purple)">Toon's agent</text>
+          <text x="32" y="232" fill="var(--tx2)">This could be a rule the project checks on every change.</text>
+          <rect x="32" y="248" width="124" height="24" rx="4" fill="var(--blue)"/><text x="44" y="264" fill="#fff">Yes, apply this</text>
+          <rect x="166" y="248" width="152" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="178" y="264" fill="var(--tx2)">No, one time comment</text>
+        </g>
+      </svg>
+    </figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Proof</span>
+      <h2>Proof for every entry point</h2>
+      <ol class="steps"><li>The review lists every route, page, command and message handler the change touches</li><li>Each one says which proof fits: a request and its response, a screenshot or video, a command's output</li><li>The author's agent adds it with contour proof add, or you add it on the Proof tab</li></ol>
+    </div>
+    <figure class="win" style="margin:0" aria-label="Proof tab with four entry points">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span>Diff</span><span>Commits</span><span>Tests</span><span class="on">Proof 3 of 4</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Four entry points: a route and a page with proof, a command with proof, a message handler still without">
+        <g font-size="11">
+          <g fill="var(--mut)" font-size="10"><text x="16" y="30">ENTRY POINT</text><text x="300" y="30">PROOF THAT FITS</text><text x="500" y="30">STATE</text></g>
+          <line x1="16" y1="40" x2="584" y2="40" stroke="var(--line)"/>
+          <text x="16" y="66" fill="var(--tx)">POST /orders/{id}/refunds</text><text x="300" y="66" fill="var(--tx2)">request and response</text>
+          <rect x="500" y="53" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="66" fill="var(--green)" font-size="10">proven</text>
+          <text x="16" y="104" fill="var(--tx)">/admin/refunds</text><text x="300" y="104" fill="var(--tx2)">screenshot</text>
+          <rect x="500" y="91" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="104" fill="var(--green)" font-size="10">proven</text>
+          <text x="16" y="142" fill="var(--tx)">refunds:retry</text><text x="300" y="142" fill="var(--tx2)">command output</text>
+          <rect x="500" y="129" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="142" fill="var(--green)" font-size="10">proven</text>
+          <rect x="0" y="160" width="600" height="34" fill="var(--sel)"/>
+          <text x="16" y="181" fill="var(--tx)">RefundRequested handler</text><text x="300" y="181" fill="var(--tx2)">command output</text>
+          <rect x="500" y="168" width="84" height="18" rx="9" fill="var(--amber)" opacity=".25"/><text x="510" y="181" fill="var(--amb)" font-size="10">needs proof</text>
+          <rect x="16" y="210" width="568" height="76" rx="6" fill="#0F1B2D"/>
+          <text x="30" y="234" fill="#3BC4A6" font-size="10.5">$ <tspan fill="#dfe7e3">php artisan refunds:retry --order=1042</tspan></text>
+          <text x="30" y="254" fill="#8fa3ab" font-size="10.5">Retried 1 refund, paid back once: 24.90 EUR</text>
+          <text x="30" y="274" fill="#67c08a" font-size="10.5">added by Toon's agent</text>
+        </g>
+      </svg>
+    </figure>
+  </div></section>
+  <!-- clip-watch.mjs -->
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Watch mode, in Claude Code</span>
+      <h2>Review while the agent is still coding</h2>
+      <ol class="steps"><li>Every commit the agent makes shows up in your open review</li><li>Ask a question on a line, the agent answers in the thread</li><li>Ask for a change, the agent fixes it, commits and resolves the thread</li><li>Drop or paste a screenshot into a comment and the agent looks at it</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-watch-mode.mp4" data-label="An agent answering and fixing review comments while it codes" aria-label="Claude Code next to a Contour thread">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds  live</div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Left a Claude Code terminal, right a thread in Contour with a question, an answer and a fix">
+        <rect x="0" y="0" width="250" height="300" fill="#0F1B2D"/>
+        <g font-size="10.5">
+          <text x="14" y="24" fill="#3BC4A6">claude</text><text x="60" y="24" fill="#8fa3ab">watching comments</text>
+          <text x="14" y="52" fill="#dfe7e3">Step 3: refund policy</text>
+          <text x="14" y="70" fill="#67c08a">commit 4c1e9a2</text>
+          <text x="14" y="98" fill="#F2A541">new comment from Toon</text>
+          <text x="14" y="116" fill="#dfe7e3">RefundPolicy.php line 31</text>
+          <text x="14" y="144" fill="#8fa3ab">answering in the thread</text>
+          <text x="14" y="172" fill="#F2A541">new comment from Toon</text>
+          <text x="14" y="190" fill="#dfe7e3">"cap it at the order total"</text>
+          <text x="14" y="208" fill="#8fa3ab">fixing, running tests</text>
+          <text x="14" y="226" fill="#67c08a">commit 8d6313d, resolved</text>
+          <rect x="14" y="244" width="7" height="12" fill="#3BC4A6"/>
+        </g>
+        <g font-size="11">
+          <rect x="266" y="14" width="320" height="30" rx="5" fill="var(--sel)" stroke="var(--selbd)"/>
+          <text x="278" y="33" fill="var(--tx)">Reviewed again up to 8d6313d: 1 new commit</text>
+          <rect x="266" y="56" width="320" height="230" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="280" y="78" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
+          <text x="280" y="102" fill="var(--tx)">Toon</text>
+          <text x="280" y="120" fill="var(--tx2)">Can a refund be larger than the order?</text>
+          <text x="280" y="148" fill="var(--purple)">Toon's agent</text>
+          <text x="280" y="166" fill="var(--tx2)">Yes, nothing checks the total yet.</text>
+          <text x="280" y="194" fill="var(--tx)">Toon</text>
+          <text x="280" y="212" fill="var(--tx2)">Cap it at the order total.</text>
+          <text x="280" y="240" fill="var(--purple)">Toon's agent</text>
+          <text x="280" y="258" fill="var(--tx2)">Done in 8d6313d, with a test.</text>
+          <rect x="500" y="66" width="74" height="20" rx="10" fill="var(--addbg)"/><text x="512" y="80" fill="var(--green)" font-size="10">Resolved</text>
+        </g>
+      </svg>
+      
+    <button class="play" type="button" aria-label="Play the clip: An agent answering and fixing review comments while it codes"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Conclude</span>
+      <h2>Finish the review and send it back</h2>
+      <ol class="steps"><li>The top bar says what is left: open threads, unread files, entry points without proof, failing CI</li><li>Conclude resolves the threads and drafts what goes back, with a line comment for each thing the author has to act on</li><li>Change the draft until it reads right, then your agent posts it on the pull request, or you copy it</li></ol>
+    </div>
+    <figure class="win" style="margin:0" aria-label="Top bar ready to conclude and a drafted reply">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A top bar that says ready to conclude next to a filled Conclude button, and the drafted reply with two line comments">
+        <g font-size="11">
+          <rect x="0" y="0" width="600" height="44" fill="var(--surf)"/>
+          <line x1="0" y1="44" x2="600" y2="44" stroke="var(--line)"/>
+          <circle cx="24" cy="22" r="5" fill="var(--amber)"/><text x="36" y="26" fill="var(--tx)">2 open threads</text>
+          <text x="150" y="26" fill="var(--mut)" font-size="10">21 of 21 read  4 of 4 proven  CI green</text>
+          <rect x="500" y="10" width="86" height="24" rx="4" fill="var(--surf)" stroke="var(--blue)"/><text x="518" y="26" fill="var(--blue)">Conclude</text>
+          <rect x="16" y="60" width="568" height="226" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="32" y="84" fill="var(--mut)" font-size="10">DRAFT FOR THE PULL REQUEST  your pointer: keep it short</text>
+          <text x="32" y="110" fill="var(--tx)">Thanks, this reads well and the proof covers every entry point.</text>
+          <text x="32" y="128" fill="var(--tx)">Two things before it goes in:</text>
+          <rect x="32" y="142" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="159" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
+          <text x="44" y="175" fill="var(--tx2)">Keep the cap at the order total in cents, per ADR 0007.</text>
+          <rect x="32" y="190" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="207" fill="var(--mut)" font-size="10">RefundOrder.php  line 18</text>
+          <text x="44" y="223" fill="var(--tx2)">Put the row lock back, a retried job pays twice without it.</text>
+          <rect x="32" y="246" width="118" height="24" rx="4" fill="var(--blue)"/><text x="44" y="262" fill="#fff">Post it, agent</text>
+          <rect x="160" y="246" width="66" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="174" y="262" fill="var(--tx2)">Copy</text>
+        </g>
+      </svg>
+    </figure>
+  </div></section>
+</main>
+
+<section class="wrap langs" aria-labelledby="langs-title">
+  <div class="langs-head">
+    <span class="tag">Languages</span>
+    <h2 id="langs-title">Reads the code your team writes</h2>
+    <p>Contour reads the code itself, with the grammars built in, so there is nothing to install and no build to run. A file it does not read yet still gets a plain diff review.</p>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="marquee-track">
+      <span>PHP</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>Go</span><span>Rust</span><span>Java</span><span>Kotlin</span><span>C#</span><span>C++</span><span>C</span><span>Swift</span><span>Dart</span><span>Ruby</span><span>Vue</span><span>Svelte</span><span>Twig</span><span>Bash</span><span>Dockerfile</span><span>Makefile</span>
+      <span aria-hidden="true">PHP</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Python</span><span aria-hidden="true">Go</span><span aria-hidden="true">Rust</span><span aria-hidden="true">Java</span><span aria-hidden="true">Kotlin</span><span aria-hidden="true">C#</span><span aria-hidden="true">C++</span><span aria-hidden="true">C</span><span aria-hidden="true">Swift</span><span aria-hidden="true">Dart</span><span aria-hidden="true">Ruby</span><span aria-hidden="true">Vue</span><span aria-hidden="true">Svelte</span><span aria-hidden="true">Twig</span><span aria-hidden="true">Bash</span><span aria-hidden="true">Dockerfile</span><span aria-hidden="true">Makefile</span>
+    </div>
+  </div>
+  <button class="marquee-toggle" type="button" id="marquee-toggle" aria-controls="marquee" aria-pressed="false">Pause</button>
+  <div class="reads">
+    <div class="read">
+      <svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><rect x="2" y="4" width="28" height="14" rx="3" stroke="var(--hair)" fill="var(--surf)"/><rect x="40" y="4" width="30" height="14" rx="3" stroke="var(--blue)" fill="var(--sel)"/><rect x="20" y="26" width="32" height="14" rx="3" stroke="var(--blue)" fill="var(--sel)"/><path d="M55 18 L42 26" stroke="var(--blue)"/></svg>
+      <h3>On the map</h3><p>The classes and functions a change touches, by package, module or namespace.</p>
+    </div>
+    <div class="read">
+      <svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><circle cx="8" cy="22" r="5" fill="var(--teal)"/><circle cx="36" cy="10" r="5" stroke="var(--teal)"/><circle cx="36" cy="34" r="5" stroke="var(--teal)"/><circle cx="64" cy="22" r="5" fill="var(--amber)"/><path d="M13 20 L31 12 M13 24 L31 32 M41 12 L59 20 M41 32 L59 24" stroke="var(--mut)"/></svg>
+      <h3>Calls followed</h3><p>Across files, packages and modules, with the callers inside and outside the change.</p>
+    </div>
+    <div class="read">
+      <svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><g fill="var(--green)"><circle cx="8" cy="9" r="4"/><circle cx="8" cy="22" r="4"/><circle cx="8" cy="35" r="4"/></g><g stroke="var(--hair)" stroke-width="3" stroke-linecap="round"><path d="M18 9 H62 M18 22 H54 M18 35 H66"/></g></svg>
+      <h3>Tests found</h3><p>The tests that call a changed method, in the test framework each language uses.</p>
+    </div>
+    <div class="read">
+      <svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><rect x="0" y="6" width="72" height="12" fill="var(--addbg)"/><rect x="0" y="26" width="72" height="12" fill="var(--delbg)"/><path d="M8 12 H24" stroke="var(--purple)" stroke-width="3"/><path d="M28 12 H52" stroke="var(--blue)" stroke-width="3"/><path d="M28 16 H52" stroke="var(--blue)"/><path d="M8 32 H40" stroke="var(--tx2)" stroke-width="3"/></svg>
+      <h3>A diff you can click</h3><p>Coloured, its variables marked, and every name one click from the code it points to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap fact-grid">
+  <div class="fact"><h3>Your code stays home</h3><p>Runs on localhost, reads your checkout and writes nothing to it. Proof and threads stay next to the review.</p></div>
+  <div class="fact"><h3>Your AI, or none</h3><p>The story, proposed comments and Conclude run through your own Claude Code or Cursor login, or an API key. Everything else works without them.</p></div>
+</div></section>
+
+<section class="join" id="download"><div class="wrap join-grid">
+  <div class="plan">
+    <span class="status">Free download</span>
+    <h3>Solo</h3>
+    <div class="price">Free</div>
+    <ul><li>Every view shown above</li><li>Works without AI; connect Claude Code, Cursor or an API key for the story, proposed comments and Conclude</li><li>No account, no sign up</li><li>Free for personal and noncommercial use, under the PolyForm Noncommercial License</li></ul>
+    <div class="dl" id="dl">
+      <a class="btn dl-btn" data-os="mac" href="https://github.com/veewee/contour/releases/latest">macOS<small>Apple silicon and Intel</small></a>
+      <a class="btn dl-btn" data-os="win" href="https://github.com/veewee/contour/releases/latest">Windows<small>x64</small></a>
+      <a class="btn dl-btn" data-os="linux" href="https://github.com/veewee/contour/releases/latest">Linux<small>x64 and arm64</small></a>
+    </div>
+    <p class="all-dl">Intel Mac, Linux arm64 and the .deb packages: <a href="https://github.com/veewee/contour/releases/latest">all downloads</a></p>
+    <div class="sponsor">
+      <p>Solo stays free. If it saves you time, you can support its work.</p>
+      <a class="btn sponsor-btn" href="https://github.com/sponsors/veewee" target="_blank" rel="noopener">Sponsor on GitHub</a>
+    </div>
+  </div>
+  <div class="plan team">
+    <span class="status">Coming, price to be announced</span>
+    <h3>Team</h3>
+    <div class="price">Per seat</div>
+    <ul><li>Pull requests from GitHub, GitLab, Bitbucket</li><li>Shared threads between reviewers</li><li>Self-hosted, code stays inside</li><li>For use at a company</li></ul>
+    <form id="wl" novalidate>
+      <p class="form-lede">Get one mail when Team is ready. Optional, the download above needs nothing.</p>
+      <label for="email">Work email<input id="email" type="email" placeholder="you@company.com" autocomplete="email"></label>
+      <div class="form-row">
+        <label for="stack">Main stack<select id="stack"><option>PHP</option><option>JavaScript or TypeScript</option><option>Python</option><option>Go or Rust</option><option>Java or Kotlin</option><option>C#</option><option>Other</option></select></label>
+        <label for="team">Team size<select id="team"><option>2 to 10 developers</option><option>More than 10</option><option>Just me</option></select></label>
+      </div>
+      <button class="btn" type="submit">Tell me when Team is ready</button>
+      <p id="wl-msg" hidden></p>
+      <p class="draft">Draft: not connected to a mailing list yet.</p>
+    </form>
+  </div>
+</div></section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Clip">
+  <div class="lightbox-bar"><span id="lightbox-label"></span><button type="button" id="lightbox-close">Close</button></div>
+  <video id="lightbox-video" controls playsinline></video>
+</dialog>
+
+<footer><div class="wrap"><span>&copy; 2026 Toon Verwerft</span><span class="foot-links"><a href="https://github.com/veewee/contour/tree/main/docs">Docs</a> <a href="https://github.com/veewee/contour/issues">Issues</a> <a href="https://github.com/veewee/contour/releases">Releases</a></span></div></footer>
+
+<script>
+// Contour lines behind the hero: value noise on a grid, iso lines traced with marching squares.
+(function () {
+  const canvas = document.getElementById('topo');
+  const ctx = canvas.getContext('2d');
+  const perm = new Uint8Array(512);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const p = Array.from({ length: 256 }, (_, i) => i);
+  for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+  const fade = t => t * t * (3 - 2 * t);
+  const grad = (x, y) => perm[(x & 255) + perm[y & 255]] / 255;
+  function noise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const a = grad(xi, yi), b = grad(xi + 1, yi), c = grad(xi, yi + 1), d = grad(xi + 1, yi + 1);
+    const u = fade(xf), v = fade(yf);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  const field = (x, y) => noise(x, y) * .6 + noise(x * 2.1, y * 2.1) * .28 + noise(x * 4.3, y * 4.3) * .12;
+  function draw() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, r.width, r.height);
+    const step = 10, cols = Math.ceil(r.width / step) + 1, rows = Math.ceil(r.height / step) + 1, scale = 1 / 170;
+    const g = new Float32Array(cols * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) g[j * cols + i] = field(i * step * scale + 3, j * step * scale + 5);
+    for (let level = .2; level < .9; level += .035) {
+      const major = Math.abs((level * 1000) % 175) < 35;
+      ctx.strokeStyle = major ? 'rgba(59,196,166,.22)' : 'rgba(59,196,166,.11)';
+      ctx.lineWidth = major ? 1.4 : .9;
+      ctx.beginPath();
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const a = g[j * cols + i], b = g[j * cols + i + 1], c = g[(j + 1) * cols + i + 1], d = g[(j + 1) * cols + i];
+        const x = i * step, y = j * step, pts = [];
+        const lerp = (v1, v2) => (level - v1) / (v2 - v1);
+        if ((a < level) !== (b < level)) pts.push([x + step * lerp(a, b), y]);
+        if ((b < level) !== (c < level)) pts.push([x + step, y + step * lerp(b, c)]);
+        if ((d < level) !== (c < level)) pts.push([x + step * lerp(d, c), y + step]);
+        if ((a < level) !== (d < level)) pts.push([x, y + step * lerp(a, d)]);
+        if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); }
+        if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
+      }
+      ctx.stroke();
+    }
+  }
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+  draw();
+})();
+
+// the button for the visitor's own system comes first and stands out
+(function () {
+  const ua = navigator.userAgent;
+  const os = /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
+  const mine = os && document.querySelector('.dl-btn[data-os="' + os + '"]');
+  if (mine) { mine.classList.add('mine'); mine.parentNode.prepend(mine); }
+})();
+
+// the buttons point at the files of the latest release; without an answer they keep the releases page
+(function () {
+  const want = { mac: /-arm64\.dmg$/, win: /-win-x64\.exe$/, linux: /-linux-x64\.tar\.gz$/ };
+  fetch('https://api.github.com/repos/veewee/contour/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
+    if (!rel) return;
+    document.querySelectorAll('.dl-btn').forEach((a) => {
+      const file = rel.assets.find((x) => want[a.dataset.os].test(x.name));
+      if (file) a.href = file.browser_download_url;
+    });
+  }).catch(() => {});
+})();
+
+// a clip opens large over the page; the frame in its section stays a still drawing
+(function () {
+  const box = document.getElementById('lightbox'), video = document.getElementById('lightbox-video');
+  const close = () => box.close();
+  document.querySelectorAll('.has-clip').forEach((f) => f.addEventListener('click', () => {
+    document.getElementById('lightbox-label').textContent = f.dataset.label;
+    video.src = f.dataset.clip;
+    box.showModal();
+    video.play().catch(() => {});
+  }));
+  box.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+  box.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.getElementById('lightbox-close').addEventListener('click', close);
+})();
+
+document.getElementById('marquee-toggle').addEventListener('click', function () {
+  const paused = document.getElementById('marquee').classList.toggle('paused');
+  this.setAttribute('aria-pressed', String(paused));
+  this.textContent = paused ? 'Play' : 'Pause';
+});
+
+document.getElementById('wl').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const email = document.getElementById('email'), msg = document.getElementById('wl-msg');
+  msg.hidden = false;
+  if (!email.value || !email.checkValidity()) {
+    msg.style.color = 'var(--red)'; msg.textContent = 'Enter a work email, such as you@company.com.'; email.focus(); return;
+  }
+  msg.style.color = 'var(--green)'; msg.textContent = 'Thanks, we will mail you once when Team is ready.';
+});
+</script>
+</body>
+</html>

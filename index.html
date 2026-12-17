@@ -368,38 +368,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <button class="play" type="button" aria-label="Play the clip: the history of a changed method"><i></i>Play the clip</button></figure>
   </div></section>
 
-  <section class="clip"><div class="wrap clip-grid">
-    <div class="clip-text">
-      <span class="tag">Conclude</span>
-      <h2>Finish the review and send it back</h2>
-      <ol class="steps"><li>The top bar says what is left: open threads, unread files, entry points without proof, failing CI</li><li>Conclude resolves the threads and drafts what goes back, with a line comment for each thing the author has to act on</li><li>Change the draft until it reads right, then your agent posts it on the pull request, or you copy it</li></ol>
-    </div>
-    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-conclude.mp4" data-label="Conclude: open threads resolved, the reply drafted, and copied for the pull request" aria-label="Top bar ready to conclude and a drafted reply">
-      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
-      <svg viewBox="0 0 600 300" role="img" aria-label="A top bar that says ready to conclude next to a filled Conclude button, and the drafted reply with two line comments">
-        <g font-size="11">
-          <rect x="0" y="0" width="600" height="44" fill="var(--surf)"/>
-          <line x1="0" y1="44" x2="600" y2="44" stroke="var(--line)"/>
-          <circle cx="24" cy="22" r="5" fill="var(--amber)"/><text x="36" y="26" fill="var(--tx)">2 open threads</text>
-          <text x="150" y="26" fill="var(--mut)" font-size="10">21 of 21 read  4 of 4 proven  CI green</text>
-          <rect x="500" y="10" width="86" height="24" rx="4" fill="var(--surf)" stroke="var(--blue)"/><text x="518" y="26" fill="var(--blue)">Conclude</text>
-          <rect x="16" y="60" width="568" height="226" rx="6" fill="var(--surf)" stroke="var(--line)"/>
-          <text x="32" y="84" fill="var(--mut)" font-size="10">DRAFT FOR THE PULL REQUEST  your pointer: keep it short</text>
-          <text x="32" y="110" fill="var(--tx)">Thanks, this reads well and the proof covers every entry point.</text>
-          <text x="32" y="128" fill="var(--tx)">Two things before it goes in:</text>
-          <rect x="32" y="142" width="536" height="40" rx="4" fill="var(--panel)"/>
-          <text x="44" y="159" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
-          <text x="44" y="175" fill="var(--tx2)">Keep the cap at the order total in cents, per ADR 0007.</text>
-          <rect x="32" y="190" width="536" height="40" rx="4" fill="var(--panel)"/>
-          <text x="44" y="207" fill="var(--mut)" font-size="10">RefundOrder.php  line 18</text>
-          <text x="44" y="223" fill="var(--tx2)">Put the row lock back, a retried job pays twice without it.</text>
-          <rect x="32" y="246" width="118" height="24" rx="4" fill="var(--blue)"/><text x="44" y="262" fill="#fff">Post it, agent</text>
-          <rect x="160" y="246" width="66" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="174" y="262" fill="var(--tx2)">Copy</text>
-        </g>
-      </svg>
-    <button class="play" type="button" aria-label="Play the clip: Conclude, from open threads to a drafted reply"><i></i>Play the clip</button></figure>
-  </div></section>
-
   <!-- clip-review.mjs -->
   <section class="clip"><div class="wrap clip-grid">
     <div class="clip-text">
@@ -428,36 +396,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </svg>
       
     <button class="play" type="button" aria-label="Play the clip: The tests of a method and Contour proposing comments"><i></i>Play the clip</button></figure>
-  </div></section>
-
-  <section class="clip"><div class="wrap clip-grid">
-    <div class="clip-text">
-      <span class="tag">Coverage and mutants</span>
-      <h2>See which changed lines your tests really check</h2>
-      <ol class="steps"><li>Pass the report your test run wrote, or let Contour find it: PHPUnit, Infection, Stryker, Jest and Vitest</li><li>Each changed line gets a mark: green ran, amber ran but a mutant survived, red did not run</li><li>Click the count on a file, class or method to read its mutants, as the line was and as the mutant changed it</li></ol>
-      <p style="color:var(--mut);margin:14px 0 0">Contour reads the report. It never runs your tests.</p>
-    </div>
-    <figure class="win" style="margin:0" aria-label="Diff with coverage marks and a surviving mutant">
-      <div class="win-bar"><b>acme-user-api</b> feature/user-payload-validation</div>
-      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 2</span></div>
-      <svg viewBox="0 0 600 300" role="img" aria-label="Six changed lines: four ran, one ran with a surviving mutant, one did not run, and the mutant that survived">
-        <g font-size="11">
-          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RegisterUserHandler::__invoke()</text><text x="450" y="26" fill="var(--green)">5/6 ran</text><text x="510" y="26" fill="var(--amb)">1 survived</text>
-          <rect x="16" y="46" width="4" height="16" fill="var(--green)"/><text x="30" y="58" fill="var(--mut)">41</text><text x="62" y="58" fill="var(--tx)">$name = trim($command-&gt;name);</text>
-          <rect x="0" y="68" width="600" height="22" fill="var(--sel)"/>
-          <rect x="16" y="68" width="4" height="16" fill="var(--amb)"/><text x="30" y="80" fill="var(--mut)">42</text><text x="62" y="80" fill="var(--tx)">if (strlen($name) &lt; 2) {</text>
-          <rect x="16" y="90" width="4" height="16" fill="var(--red)"/><text x="30" y="102" fill="var(--mut)">43</text><text x="78" y="102" fill="var(--tx)">throw new InvalidName();</text>
-          <rect x="16" y="112" width="4" height="16" fill="var(--green)"/><text x="30" y="124" fill="var(--mut)">44</text><text x="62" y="124" fill="var(--tx)">$email = strtolower($command-&gt;email);</text>
-          <rect x="16" y="134" width="4" height="16" fill="var(--green)"/><text x="30" y="146" fill="var(--mut)">45</text><text x="62" y="146" fill="var(--tx)">$this-&gt;users-&gt;save(new User($name, $email));</text>
-          <rect x="16" y="156" width="4" height="16" fill="var(--green)"/><text x="30" y="168" fill="var(--mut)">46</text><text x="62" y="168" fill="var(--tx)">return $email;</text>
-          <rect x="16" y="190" width="568" height="92" rx="6" fill="var(--surf)" stroke="var(--amb)" stroke-dasharray="5 3"/>
-          <text x="32" y="212" fill="var(--amb)" font-size="10">MUTANT SURVIVED  line 42</text>
-          <text x="32" y="234" fill="var(--tx2)">was  <tspan fill="var(--tx)">strlen($name) &lt; 2</tspan></text>
-          <text x="32" y="252" fill="var(--tx2)">now  <tspan fill="var(--tx)">strlen($name) &lt;= 2</tspan></text>
-          <text x="32" y="272" fill="var(--mut)" font-size="10">The tests run this line and none of them noticed the change.</text>
-        </g>
-      </svg>
-    </figure>
   </div></section>
 
   <section class="clip"><div class="wrap clip-grid">
@@ -491,34 +429,34 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
   <section class="clip"><div class="wrap clip-grid">
     <div class="clip-text">
-      <span class="tag">Proof</span>
-      <h2>Proof for every entry point</h2>
-      <ol class="steps"><li>The review lists every route, page, command and message handler the change touches</li><li>Each one says which proof fits: a request and its response, a screenshot or video, a command's output</li><li>The author's agent adds it with contour proof add, or you add it on the Proof tab</li></ol>
+      <span class="tag">Coverage and mutants</span>
+      <h2>See which changed lines your tests really check</h2>
+      <ol class="steps"><li>Pass the report your test run wrote, or let Contour find it: PHPUnit, Infection, Stryker, Jest and Vitest</li><li>Each changed line gets a mark: green ran, amber ran but a mutant survived, red did not run</li><li>Click the count on a file, class or method to read its mutants, as the line was and as the mutant changed it</li></ol>
+      <p style="color:var(--mut);margin:14px 0 0">Contour reads the report. It never runs your tests.</p>
     </div>
-    <figure class="win" style="margin:0" aria-label="Proof tab with four entry points">
-      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
-      <div class="win-tabs"><span>Map</span><span>Story</span><span>Diff</span><span>Commits</span><span>Tests</span><span class="on">Proof 3 of 4</span></div>
-      <svg viewBox="0 0 600 300" role="img" aria-label="Four entry points: a route and a page with proof, a command with proof, a message handler still without">
+    <figure class="win" style="margin:0" aria-label="Diff with coverage marks and a surviving mutant">
+      <div class="win-bar"><b>acme-user-api</b> feature/user-payload-validation</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span class="on">Diff</span><span>Commits</span><span>Tests</span><span>Conversation 2</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Six changed lines: four ran, one ran with a surviving mutant, one did not run, and the mutant that survived">
         <g font-size="11">
-          <g fill="var(--mut)" font-size="10"><text x="16" y="30">ENTRY POINT</text><text x="300" y="30">PROOF THAT FITS</text><text x="500" y="30">STATE</text></g>
-          <line x1="16" y1="40" x2="584" y2="40" stroke="var(--line)"/>
-          <text x="16" y="66" fill="var(--tx)">POST /orders/{id}/refunds</text><text x="300" y="66" fill="var(--tx2)">request and response</text>
-          <rect x="500" y="53" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="66" fill="var(--green)" font-size="10">proven</text>
-          <text x="16" y="104" fill="var(--tx)">/admin/refunds</text><text x="300" y="104" fill="var(--tx2)">screenshot</text>
-          <rect x="500" y="91" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="104" fill="var(--green)" font-size="10">proven</text>
-          <text x="16" y="142" fill="var(--tx)">refunds:retry</text><text x="300" y="142" fill="var(--tx2)">command output</text>
-          <rect x="500" y="129" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="142" fill="var(--green)" font-size="10">proven</text>
-          <rect x="0" y="160" width="600" height="34" fill="var(--sel)"/>
-          <text x="16" y="181" fill="var(--tx)">RefundRequested handler</text><text x="300" y="181" fill="var(--tx2)">command output</text>
-          <rect x="500" y="168" width="84" height="18" rx="9" fill="var(--amber)" opacity=".25"/><text x="510" y="181" fill="var(--amb)" font-size="10">needs proof</text>
-          <rect x="16" y="210" width="568" height="76" rx="6" fill="#0F1B2D"/>
-          <text x="30" y="234" fill="#3BC4A6" font-size="10.5">$ <tspan fill="#dfe7e3">php artisan refunds:retry --order=1042</tspan></text>
-          <text x="30" y="254" fill="#8fa3ab" font-size="10.5">Retried 1 refund, paid back once: 24.90 EUR</text>
-          <text x="30" y="274" fill="#67c08a" font-size="10.5">added by Toon's agent</text>
+          <rect x="0" y="10" width="600" height="24" fill="var(--panel)"/><text x="14" y="26" fill="var(--tx)">RegisterUserHandler::__invoke()</text><text x="450" y="26" fill="var(--green)">5/6 ran</text><text x="510" y="26" fill="var(--amb)">1 survived</text>
+          <rect x="16" y="46" width="4" height="16" fill="var(--green)"/><text x="30" y="58" fill="var(--mut)">41</text><text x="62" y="58" fill="var(--tx)">$name = trim($command-&gt;name);</text>
+          <rect x="0" y="68" width="600" height="22" fill="var(--sel)"/>
+          <rect x="16" y="68" width="4" height="16" fill="var(--amb)"/><text x="30" y="80" fill="var(--mut)">42</text><text x="62" y="80" fill="var(--tx)">if (strlen($name) &lt; 2) {</text>
+          <rect x="16" y="90" width="4" height="16" fill="var(--red)"/><text x="30" y="102" fill="var(--mut)">43</text><text x="78" y="102" fill="var(--tx)">throw new InvalidName();</text>
+          <rect x="16" y="112" width="4" height="16" fill="var(--green)"/><text x="30" y="124" fill="var(--mut)">44</text><text x="62" y="124" fill="var(--tx)">$email = strtolower($command-&gt;email);</text>
+          <rect x="16" y="134" width="4" height="16" fill="var(--green)"/><text x="30" y="146" fill="var(--mut)">45</text><text x="62" y="146" fill="var(--tx)">$this-&gt;users-&gt;save(new User($name, $email));</text>
+          <rect x="16" y="156" width="4" height="16" fill="var(--green)"/><text x="30" y="168" fill="var(--mut)">46</text><text x="62" y="168" fill="var(--tx)">return $email;</text>
+          <rect x="16" y="190" width="568" height="92" rx="6" fill="var(--surf)" stroke="var(--amb)" stroke-dasharray="5 3"/>
+          <text x="32" y="212" fill="var(--amb)" font-size="10">MUTANT SURVIVED  line 42</text>
+          <text x="32" y="234" fill="var(--tx2)">was  <tspan fill="var(--tx)">strlen($name) &lt; 2</tspan></text>
+          <text x="32" y="252" fill="var(--tx2)">now  <tspan fill="var(--tx)">strlen($name) &lt;= 2</tspan></text>
+          <text x="32" y="272" fill="var(--mut)" font-size="10">The tests run this line and none of them noticed the change.</text>
         </g>
       </svg>
     </figure>
   </div></section>
+
   <!-- clip-watch.mjs -->
   <section class="clip"><div class="wrap clip-grid">
     <div class="clip-text">
@@ -561,6 +499,69 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </svg>
       
     <button class="play" type="button" aria-label="Play the clip: An agent answering and fixing review comments while it codes"><i></i>Play the clip</button></figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Proof</span>
+      <h2>Proof for every entry point</h2>
+      <ol class="steps"><li>The review lists every route, page, command and message handler the change touches</li><li>Each one says which proof fits: a request and its response, a screenshot or video, a command's output</li><li>The author's agent adds it with contour proof add, or you add it on the Proof tab</li></ol>
+    </div>
+    <figure class="win" style="margin:0" aria-label="Proof tab with four entry points">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <div class="win-tabs"><span>Map</span><span>Story</span><span>Diff</span><span>Commits</span><span>Tests</span><span class="on">Proof 3 of 4</span></div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Four entry points: a route and a page with proof, a command with proof, a message handler still without">
+        <g font-size="11">
+          <g fill="var(--mut)" font-size="10"><text x="16" y="30">ENTRY POINT</text><text x="300" y="30">PROOF THAT FITS</text><text x="500" y="30">STATE</text></g>
+          <line x1="16" y1="40" x2="584" y2="40" stroke="var(--line)"/>
+          <text x="16" y="66" fill="var(--tx)">POST /orders/{id}/refunds</text><text x="300" y="66" fill="var(--tx2)">request and response</text>
+          <rect x="500" y="53" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="66" fill="var(--green)" font-size="10">proven</text>
+          <text x="16" y="104" fill="var(--tx)">/admin/refunds</text><text x="300" y="104" fill="var(--tx2)">screenshot</text>
+          <rect x="500" y="91" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="104" fill="var(--green)" font-size="10">proven</text>
+          <text x="16" y="142" fill="var(--tx)">refunds:retry</text><text x="300" y="142" fill="var(--tx2)">command output</text>
+          <rect x="500" y="129" width="72" height="18" rx="9" fill="var(--addbg)"/><text x="512" y="142" fill="var(--green)" font-size="10">proven</text>
+          <rect x="0" y="160" width="600" height="34" fill="var(--sel)"/>
+          <text x="16" y="181" fill="var(--tx)">RefundRequested handler</text><text x="300" y="181" fill="var(--tx2)">command output</text>
+          <rect x="500" y="168" width="84" height="18" rx="9" fill="var(--amber)" opacity=".25"/><text x="510" y="181" fill="var(--amb)" font-size="10">needs proof</text>
+          <rect x="16" y="210" width="568" height="76" rx="6" fill="#0F1B2D"/>
+          <text x="30" y="234" fill="#3BC4A6" font-size="10.5">$ <tspan fill="#dfe7e3">php artisan refunds:retry --order=1042</tspan></text>
+          <text x="30" y="254" fill="#8fa3ab" font-size="10.5">Retried 1 refund, paid back once: 24.90 EUR</text>
+          <text x="30" y="274" fill="#67c08a" font-size="10.5">added by Toon's agent</text>
+        </g>
+      </svg>
+    </figure>
+  </div></section>
+
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Conclude</span>
+      <h2>Finish the review and send it back</h2>
+      <ol class="steps"><li>The top bar says what is left: open threads, unread files, entry points without proof, failing CI</li><li>Conclude resolves the threads and drafts what goes back, with a line comment for each thing the author has to act on</li><li>Change the draft until it reads right, then your agent posts it on the pull request, or you copy it</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-conclude.mp4" data-label="Conclude: open threads resolved, the reply drafted, and copied for the pull request" aria-label="Top bar ready to conclude and a drafted reply">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A top bar that says ready to conclude next to a filled Conclude button, and the drafted reply with two line comments">
+        <g font-size="11">
+          <rect x="0" y="0" width="600" height="44" fill="var(--surf)"/>
+          <line x1="0" y1="44" x2="600" y2="44" stroke="var(--line)"/>
+          <circle cx="24" cy="22" r="5" fill="var(--amber)"/><text x="36" y="26" fill="var(--tx)">2 open threads</text>
+          <text x="150" y="26" fill="var(--mut)" font-size="10">21 of 21 read  4 of 4 proven  CI green</text>
+          <rect x="500" y="10" width="86" height="24" rx="4" fill="var(--surf)" stroke="var(--blue)"/><text x="518" y="26" fill="var(--blue)">Conclude</text>
+          <rect x="16" y="60" width="568" height="226" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="32" y="84" fill="var(--mut)" font-size="10">DRAFT FOR THE PULL REQUEST  your pointer: keep it short</text>
+          <text x="32" y="110" fill="var(--tx)">Thanks, this reads well and the proof covers every entry point.</text>
+          <text x="32" y="128" fill="var(--tx)">Two things before it goes in:</text>
+          <rect x="32" y="142" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="159" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
+          <text x="44" y="175" fill="var(--tx2)">Keep the cap at the order total in cents, per ADR 0007.</text>
+          <rect x="32" y="190" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="207" fill="var(--mut)" font-size="10">RefundOrder.php  line 18</text>
+          <text x="44" y="223" fill="var(--tx2)">Put the row lock back, a retried job pays twice without it.</text>
+          <rect x="32" y="246" width="118" height="24" rx="4" fill="var(--blue)"/><text x="44" y="262" fill="#fff">Post it, agent</text>
+          <rect x="160" y="246" width="66" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="174" y="262" fill="var(--tx2)">Copy</text>
+        </g>
+      </svg>
+    <button class="play" type="button" aria-label="Play the clip: Conclude, from open threads to a drafted reply"><i></i>Play the clip</button></figure>
   </div></section>
 
 </main>

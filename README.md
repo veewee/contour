@@ -35,6 +35,7 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 - [Command line](docs/cli.md): every `contour` command with its options.
 - [Troubleshooting](docs/troubleshooting.md): what goes wrong and what to do.
 - [Feedback](docs/feedback.md): how to report a bug, an idea or a question.
+- [Privacy](docs/privacy.md): what the app, this site and GitHub see of you.
 
 ## Feedback
 

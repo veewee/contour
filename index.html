@@ -514,7 +514,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <h2>Proof for every entry point</h2>
       <ol class="steps"><li>The review lists every route, page, command and message handler the change touches</li><li>Each one says which proof fits: a request and its response, a screenshot or video, a command's output</li><li>The author's agent adds it with contour proof add, or you add it on the Proof tab</li></ol>
     </div>
-    <figure class="win" style="margin:0" aria-label="Proof tab with four entry points">
+    <figure class="win has-clip" data-clip="videos/contour-proof.mp4" data-label="Proof per entry point: the agent adds a request, its output and a test run, and the review shows every entry point proven" style="margin:0" aria-label="Proof tab with four entry points">
       <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
       <div class="win-tabs"><span>Map</span><span>Story</span><span>Diff</span><span>Commits</span><span>Tests</span><span class="on">Proof 3 of 4</span></div>
       <svg viewBox="0 0 600 300" role="img" aria-label="Four entry points: a route and a page with proof, a command with proof, a message handler still without">
@@ -536,7 +536,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <text x="30" y="274" fill="#67c08a" font-size="10.5">added by Toon's agent</text>
         </g>
       </svg>
-    </figure>
+    <button class="play" type="button" aria-label="Play the clip: Proof per entry point"><i></i>Play the clip</button></figure>
   </div></section>
 
   <section class="clip"><div class="wrap clip-grid">

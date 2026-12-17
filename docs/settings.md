@@ -1,6 +1,6 @@
 # Settings
 
-Settings is where you configure Contour itself. Open it from the app. Settings for one project live in the project, see [Project configuration](project-configuration.md).
+Settings is where you configure Contour itself. Open it from the app. Settings for one project live in the project, see [Project configuration](project-configuration.md). The welcome screen that asks for the first choices is described in [First start](first-start.md).
 
 ## AI
 
@@ -32,7 +32,7 @@ Contour runs the git your terminal uses. When that is Apple's `/usr/bin/git` shi
 
 ## Command line
 
-Settings, Command line shows whether the `contour` command is installed and where, and the line to add to your shell profile when it is in `~/.contour/bin`.
+Settings, Command line shows whether the [`contour` command](cli.md) is installed and where, and the line to add to your shell profile when it is in `~/.contour/bin`.
 
 ## Updates
 
@@ -40,4 +40,4 @@ Settings, Updates shows your version, checks for a newer one and downloads it, w
 
 ## Environment variables
 
-The command line and the app read the variables in the [command line reference](cli.md#environment).
+The command line and the app read the variables in the [command line reference](cli.md#environment). If something here does not work, see [Troubleshooting](troubleshooting.md).

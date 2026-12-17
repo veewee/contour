@@ -19,7 +19,7 @@ A key Contour does not know, a wrong type or a path outside the project is named
 
 ### reports
 
-The coverage and mutation reports a test run writes. `contour review --coverage auto` takes them when no test tool's config names them. The list is read from the working tree, since the reports only exist there, and a report still has to be as new as the newest changed file.
+The coverage and mutation reports a test run writes. [`contour review --coverage auto`](cli.md#review) takes them when no test tool's config names them. The marks it adds to a review are described in [Reviewing a change](reviewing.md#coverage-and-mutants). The list is read from the working tree, since the reports only exist there, and a report still has to be as new as the newest changed file.
 
 `--coverage auto` looks for the reports itself. It reads where PHPUnit, Infection, Stryker, Jest and Vitest write theirs, tries the usual places, and takes a report when the checkout is at the head and the report is not older than the newest changed file. It says which reports it took and which it left out as too old.
 
@@ -43,4 +43,4 @@ Contour reads the file as it is on the base, so a change that edits it does not 
 
 The proposed comments are checked against your ADRs and agent rules, such as `CLAUDE.md` and `AGENTS.md`. A decision worth keeping that nobody wrote down yet is pointed out, with where it belongs, and a review comment that could be a rule comes back as one, which you apply or keep as a one time comment.
 
-The History view reads the decision records in the repository too, in folders such as `docs/adr`, `docs/decisions` or `adr`, and shows the ones that name the file or the class.
+The [History view](reviewing.md#history-of-the-changed-lines) reads the decision records in the repository too, in folders such as `docs/adr`, `docs/decisions` or `adr`, and shows the ones that name the file or the class.

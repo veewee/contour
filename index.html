@@ -368,6 +368,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <button class="play" type="button" aria-label="Play the clip: the history of a changed method"><i></i>Play the clip</button></figure>
   </div></section>
 
+  <section class="clip"><div class="wrap clip-grid">
+    <div class="clip-text">
+      <span class="tag">Conclude</span>
+      <h2>Finish the review and send it back</h2>
+      <ol class="steps"><li>The top bar says what is left: open threads, unread files, entry points without proof, failing CI</li><li>Conclude resolves the threads and drafts what goes back, with a line comment for each thing the author has to act on</li><li>Change the draft until it reads right, then your agent posts it on the pull request, or you copy it</li></ol>
+    </div>
+    <figure class="win has-clip" style="margin:0" data-clip="videos/contour-conclude.mp4" data-label="Conclude: open threads resolved, the reply drafted, and copied for the pull request" aria-label="Top bar ready to conclude and a drafted reply">
+      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
+      <svg viewBox="0 0 600 300" role="img" aria-label="A top bar that says ready to conclude next to a filled Conclude button, and the drafted reply with two line comments">
+        <g font-size="11">
+          <rect x="0" y="0" width="600" height="44" fill="var(--surf)"/>
+          <line x1="0" y1="44" x2="600" y2="44" stroke="var(--line)"/>
+          <circle cx="24" cy="22" r="5" fill="var(--amber)"/><text x="36" y="26" fill="var(--tx)">2 open threads</text>
+          <text x="150" y="26" fill="var(--mut)" font-size="10">21 of 21 read  4 of 4 proven  CI green</text>
+          <rect x="500" y="10" width="86" height="24" rx="4" fill="var(--surf)" stroke="var(--blue)"/><text x="518" y="26" fill="var(--blue)">Conclude</text>
+          <rect x="16" y="60" width="568" height="226" rx="6" fill="var(--surf)" stroke="var(--line)"/>
+          <text x="32" y="84" fill="var(--mut)" font-size="10">DRAFT FOR THE PULL REQUEST  your pointer: keep it short</text>
+          <text x="32" y="110" fill="var(--tx)">Thanks, this reads well and the proof covers every entry point.</text>
+          <text x="32" y="128" fill="var(--tx)">Two things before it goes in:</text>
+          <rect x="32" y="142" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="159" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
+          <text x="44" y="175" fill="var(--tx2)">Keep the cap at the order total in cents, per ADR 0007.</text>
+          <rect x="32" y="190" width="536" height="40" rx="4" fill="var(--panel)"/>
+          <text x="44" y="207" fill="var(--mut)" font-size="10">RefundOrder.php  line 18</text>
+          <text x="44" y="223" fill="var(--tx2)">Put the row lock back, a retried job pays twice without it.</text>
+          <rect x="32" y="246" width="118" height="24" rx="4" fill="var(--blue)"/><text x="44" y="262" fill="#fff">Post it, agent</text>
+          <rect x="160" y="246" width="66" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="174" y="262" fill="var(--tx2)">Copy</text>
+        </g>
+      </svg>
+    <button class="play" type="button" aria-label="Play the clip: Conclude, from open threads to a drafted reply"><i></i>Play the clip</button></figure>
+  </div></section>
+
   <!-- clip-review.mjs -->
   <section class="clip"><div class="wrap clip-grid">
     <div class="clip-text">
@@ -531,37 +563,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <button class="play" type="button" aria-label="Play the clip: An agent answering and fixing review comments while it codes"><i></i>Play the clip</button></figure>
   </div></section>
 
-  <section class="clip"><div class="wrap clip-grid">
-    <div class="clip-text">
-      <span class="tag">Conclude</span>
-      <h2>Finish the review and send it back</h2>
-      <ol class="steps"><li>The top bar says what is left: open threads, unread files, entry points without proof, failing CI</li><li>Conclude resolves the threads and drafts what goes back, with a line comment for each thing the author has to act on</li><li>Change the draft until it reads right, then your agent posts it on the pull request, or you copy it</li></ol>
-    </div>
-    <figure class="win" style="margin:0" aria-label="Top bar ready to conclude and a drafted reply">
-      <div class="win-bar"><b>acme-laravel</b> feature/refunds &larr; main</div>
-      <svg viewBox="0 0 600 300" role="img" aria-label="A top bar that says ready to conclude next to a filled Conclude button, and the drafted reply with two line comments">
-        <g font-size="11">
-          <rect x="0" y="0" width="600" height="44" fill="var(--surf)"/>
-          <line x1="0" y1="44" x2="600" y2="44" stroke="var(--line)"/>
-          <circle cx="24" cy="22" r="5" fill="var(--amber)"/><text x="36" y="26" fill="var(--tx)">2 open threads</text>
-          <text x="150" y="26" fill="var(--mut)" font-size="10">21 of 21 read  4 of 4 proven  CI green</text>
-          <rect x="500" y="10" width="86" height="24" rx="4" fill="var(--surf)" stroke="var(--blue)"/><text x="518" y="26" fill="var(--blue)">Conclude</text>
-          <rect x="16" y="60" width="568" height="226" rx="6" fill="var(--surf)" stroke="var(--line)"/>
-          <text x="32" y="84" fill="var(--mut)" font-size="10">DRAFT FOR THE PULL REQUEST  your pointer: keep it short</text>
-          <text x="32" y="110" fill="var(--tx)">Thanks, this reads well and the proof covers every entry point.</text>
-          <text x="32" y="128" fill="var(--tx)">Two things before it goes in:</text>
-          <rect x="32" y="142" width="536" height="40" rx="4" fill="var(--panel)"/>
-          <text x="44" y="159" fill="var(--mut)" font-size="10">RefundPolicy.php  line 31</text>
-          <text x="44" y="175" fill="var(--tx2)">Keep the cap at the order total in cents, per ADR 0007.</text>
-          <rect x="32" y="190" width="536" height="40" rx="4" fill="var(--panel)"/>
-          <text x="44" y="207" fill="var(--mut)" font-size="10">RefundOrder.php  line 18</text>
-          <text x="44" y="223" fill="var(--tx2)">Put the row lock back, a retried job pays twice without it.</text>
-          <rect x="32" y="246" width="118" height="24" rx="4" fill="var(--blue)"/><text x="44" y="262" fill="#fff">Post it, agent</text>
-          <rect x="160" y="246" width="66" height="24" rx="4" fill="var(--surf)" stroke="var(--hair)"/><text x="174" y="262" fill="var(--tx2)">Copy</text>
-        </g>
-      </svg>
-    </figure>
-  </div></section>
 </main>
 
 <section class="wrap langs" aria-labelledby="langs-title">

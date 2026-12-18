@@ -1,8 +1,14 @@
 Required Notice: Copyright Toon Verwerft
 
-# Additional permission for Contour Solo
+# Additional permissions for Contour Solo
+
+## Solo developer
 
 Subject to all other terms of the PolyForm Strict License 1.0.0 below, including the prohibitions on distributing the software and making changes to it and the disclaimer of liability, the licensor also lets a self-employed individual working alone, without employees or team members, use the Solo desktop app and the `contour` command for paid work, for their own clients or on their own products. This permission does not cover Contour Team, the Team server, or use by a company or any group of people.
+
+## Evaluation
+
+Subject to the same terms, the licensor also lets any person or organisation, including a company, use the Solo desktop app and the `contour` command for 30 consecutive days from first use, once, to evaluate whether to adopt Contour, on their own code. This permission does not cover production work, work delivered to clients, or Contour Team and the Team server. After the 30 days, stop using Solo unless another permission or licence applies, or buy Contour Team.
 
 ---
 

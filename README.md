@@ -30,6 +30,8 @@ The [install guide](docs/install.md) has the steps for each system and what to e
 - [Tabs and shortcuts](docs/tabs.md): the tabs of the app, find and the keys.
 - [Working with your agent](docs/agent.md): the review skill, comments, watch mode, proof and concluding.
 - [Instructions for your agent](docs/agent-instructions.md): an example for your `CLAUDE.md`, for any loop where an agent builds in steps.
+- [Building with an unattended agent](docs/guide-coding-agent.md): an agent builds a ticket step by step while you steer it through the review, and how to hook Contour into a flow you already have.
+- [Reviewing with an unattended agent](docs/guide-review-agent.md): an agent picks up the changes waiting on your review, prepares them in Contour and posts only after your yes.
 - [Settings](docs/settings.md): the AI, the data folder, the port and the analyses at the same time.
 - [Project configuration](docs/project-configuration.md): `contour.json`, `REVIEW.md` and the rules Contour reads in a project.
 - [Languages](docs/languages.md): what Contour reads for JavaScript and TypeScript, tests and type references.

@@ -57,7 +57,7 @@ contour serve --data /tmp/contour-reviews --no-browser
 Start a review on the running Contour and print and open its page.
 
 ```
-contour review <project folder or id> <head> <base> [--id <id>] [--propose] [--wait]
+contour review <project folder or id> <head> <base> [--id <id>] [--propose] [--wait], or <project folder or id> --working-tree [<base>]
 ```
 
 Asks the running Contour to analyse head against base in a project, prints the page that follows the analysis and opens it, in the app or in the browser. When a review with that id exists already, the app shows the review in the tab it has for it, or opens one when it has none, and that page tells the reader once the new analysis is done; a browser opens no new tab then, and --open opens the analysis there anyway. A folder must lie under the projects folder Contour serves and becomes its id there (local/<path>); anything else is taken as the id itself. Contour computes the merge base of head and base itself. When a review with that id is being analysed already, it prints the page of that analysis. With --wait it then follows the analysis to its end, printing a line for each step and one with the merge base it analyses from, and prints the review's page when it is done, or why it failed or was stopped; the browser is opened once, at the start. With --propose as well it then waits for the comments Contour proposes, which may take minutes longer, and ends with what came of them; when that failed it says so on stderr and still exits 0, since the review is there to read. Contour proposes comments at major or above; --propose-min sets that threshold, and what it leaves out under it is counted and can be read in the viewer. With --propose-deep it reviews from the architecture, the line level and the security angle at once, plus contracts, root cause, tests, docs and config, and data where the change touches them, and a second pass with fresh eyes keeps only what it can confirm, at four to nine model calls. With --no-story the analysis writes no story and makes no model call for it; a review that had a story keeps showing it, read only, for the flows that still match the code, and the viewer offers to write it again. The History check, where a model notes what the change undoes of an earlier commit or decision record, runs on a new review and not on one analysed again; --history-check and --no-history-check say otherwise, and it needs a model like the story.
@@ -65,7 +65,7 @@ Asks the running Contour to analyse head against base in a project, prints the p
 Arguments:
 
 - `<project folder or id>`, required: a checkout under the projects folder, or its id, local/<path>
-- `<head>`, required: the commit, branch or ref with the change
+- `<head>`, required: the commit, branch or ref with the change; left out with --working-tree
 - `<base>`, required: the branch or ref it goes into
 
 Options:
@@ -80,6 +80,7 @@ Options:
 - `--no-history-check`: no History check (default when the review exists already)
 - `--proof`: ask for proof per entry point the change touches, as the Needs proof box in the viewer does; see contour proof
 - `--draft`: follow the review as a draft until its author marks it ready; see contour ready
+- `--working-tree`: review the uncommitted changes of the folder, new files included and ignored ones left out, instead of a head; the base is then the only argument, HEAD by default. Contour keeps the staged and the not staged changes as two layers on refs of its own under refs/contour/working-tree/<id>, without touching the checkout or its index, and analyses again by itself while the review is open in the viewer; on a clean folder the review waits for the first change
 - `--explain`: have a model explain the change on top of the story, with diagrams Contour draws; it reads the story's facts, not the diff
 - `--coverage <report|auto>`: mark which changed lines ran in the tests, from a report your test run wrote: lcov, Cobertura, JaCoCo or Clover (PHPUnit writes Clover), or a mutation report from Stryker or Infection, which also marks lines where a mutant survived; repeat it for several, such as a coverage and a mutation report; the reports are taken as the ones of the head commit. With auto, Contour looks for the reports a test run left in the checkout, from the test tools' config and the usual places, and takes the ones not older than the newest changed file
 - `--wait`: wait until the analysis is done, also one that runs already for that id
@@ -98,6 +99,7 @@ Examples:
 
 ```
 contour review ~/Projects/acme/shop feature/checkout main
+contour review ~/Projects/acme/shop --working-tree
 contour review local/acme/shop 3f2a9c1e origin/main --id pr-12-3f2a9c1e --propose
 contour review local/acme/shop 3f2a9c1e origin/main --id pr-12-3f2a9c1e --wait
 ```

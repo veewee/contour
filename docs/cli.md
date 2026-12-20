@@ -76,6 +76,7 @@ Options:
 - `--propose-min <severity>`: the lowest severity Contour proposes, critical, major (default) or minor; implies --propose
 - `--propose-deep`: Contour reviews from each angle that applies at once and a second pass checks what it found; four to nine model calls; implies --propose
 - `--no-story`: skip the story for this analysis; a review that had one keeps it, read only
+- `--story`: write the story, which a review of uncommitted work (--working-tree) leaves out unless asked
 - `--history-check`: ask a model for notes on what the change undoes of earlier commits (default for a new review)
 - `--no-history-check`: no History check (default when the review exists already)
 - `--proof`: ask for proof per entry point the change touches, as the Needs proof box in the viewer does; see contour proof

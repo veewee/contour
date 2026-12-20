@@ -2,6 +2,8 @@
 
 Contour comes with a skill, `contour-review`, for Claude Code. [Instructions for your agent](agent-instructions.md) has an example of what to put in your own `CLAUDE.md` so the agent reviews at the moments you want. Install it once with `contour skills install`, which writes it to `~/.claude/skills/contour-review/`. `contour skills` lists the skills and `contour skills show contour-review` prints one. Installing again replaces a copy only while it is as Contour wrote it. When you edited it, the command names the file and leaves it alone, and `--force` overwrites it.
 
+Two guides show whole setups with diagrams and example prompts, for any agent: [Building with an unattended agent](guide-coding-agent.md) and [Reviewing with an unattended agent](guide-review-agent.md).
+
 Then paste a pull or merge request link into Claude Code. The agent finds your checkout, fetches the request, starts the review with `contour review` and gives you the link to the page. It reads the review with [`contour show`](cli.md#show), so it does not need screenshots. What it reads is described in [Reviewing a change](reviewing.md).
 
 ## Questions before the review

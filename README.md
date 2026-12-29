@@ -1,0 +1,1 @@
+Screenshots for the user guides posted on issues. This branch never merges.

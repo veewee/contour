@@ -649,11 +649,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <ul><li>Every view shown above</li><li>Works without AI; connect Claude Code, Cursor or an API key for the story, proposed comments and Conclude</li><li>No account, no sign up</li><li>Free for personal and noncommercial use, for a solo developer's paid work, and for companies until Team opens, under the PolyForm Strict License</li></ul>
     <div class="dl" id="dl">
       <a class="btn dl-btn" data-os="mac" href="https://github.com/veewee/contour/releases/latest">macOS<small>Apple silicon and Intel</small></a>
-      <a class="btn dl-btn" data-os="win" href="https://github.com/veewee/contour/releases/latest">Windows<small>x64</small></a>
+      <a class="btn dl-btn" data-os="win" href="https://apps.microsoft.com/detail/9NJC0NH8TH09" target="_blank" rel="noopener">Windows<small>Microsoft Store</small></a>
       <a class="btn dl-btn" data-os="linux" href="https://github.com/veewee/contour/releases/latest">Linux<small>x64 and arm64</small></a>
     </div>
-    <p class="all-dl">Intel Mac, Linux arm64 and the .deb packages: <a target="_blank" rel="noopener" href="https://github.com/veewee/contour/releases/latest">all downloads</a></p>
-    <p class="all-dl">Windows is also in the <a target="_blank" rel="noopener" href="https://apps.microsoft.com/detail/9NJC0NH8TH09">Microsoft Store</a>.</p>
+    <p class="all-dl">Intel Mac, Linux arm64, the .deb packages and the Windows installer: <a target="_blank" rel="noopener" href="https://github.com/veewee/contour/releases/latest">all downloads</a></p>
     <div class="sponsor">
       <p>Solo stays free. If it saves you time, you can support its work.</p>
       <a class="btn sponsor-btn" href="https://github.com/sponsors/veewee" target="_blank" rel="noopener">Sponsor on GitHub</a>
@@ -738,12 +737,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   if (mine) { mine.classList.add('mine'); mine.parentNode.prepend(mine); }
 })();
 
-// the buttons point at the files of the latest release; without an answer they keep the releases page
+// the Mac and Linux buttons point at the files of the latest release; without an answer they keep the releases page. Windows goes to the Store, which is signed
 (function () {
-  const want = { mac: /-arm64\.dmg$/, win: /-win-x64\.exe$/, linux: /-linux-x64\.tar\.gz$/ };
+  const want = { mac: /-arm64\.dmg$/, linux: /-linux-x64\.tar\.gz$/ };
   fetch('https://api.github.com/repos/veewee/contour/releases/latest').then((r) => r.ok ? r.json() : null).then((rel) => {
     if (!rel) return;
     document.querySelectorAll('.dl-btn').forEach((a) => {
+      if (!want[a.dataset.os]) return;
       const file = rel.assets.find((x) => want[a.dataset.os].test(x.name));
       if (file) a.href = file.browser_download_url;
     });

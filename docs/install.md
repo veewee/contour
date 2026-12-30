@@ -18,11 +18,11 @@ xattr -cr /Applications/Contour.app
 
 ## Windows
 
-Download `Contour-<version>-win-x64.exe` and run it. It installs Contour for you alone, without an admin prompt, and puts the `contour` command on your Path. Open a new terminal to use it.
+Install Contour from the [Microsoft Store](https://apps.microsoft.com/detail/9NJC0NH8TH09). That version is signed, so SmartScreen does not warn, and the Store updates it, though it can be a few releases behind the installer. The `contour` command works there too, in a new terminal.
 
-The installer is not signed yet, so Windows SmartScreen warns about it: click More info, then Run anyway. You need Git for Windows, and for Claude Code on this computer, its native installer (`claude.exe`).
+Or download `Contour-<version>-win-x64.exe` and run it. It installs Contour for you alone, without an admin prompt, and puts the `contour` command on your Path. Open a new terminal to use it.
 
-You can also install Contour from the [Microsoft Store](https://apps.microsoft.com/detail/9NJC0NH8TH09). That version is signed, so SmartScreen does not warn, and the Store updates it, though it can be a few releases behind the installer. The `contour` command works there too, in a new terminal. Install one of the two: uninstall the other first, because both open the `contour://` links.
+The installer is not signed yet, so Windows SmartScreen warns about it: click More info, then Run anyway. Install one of the two: uninstall the other first, because both open the `contour://` links. You need Git for Windows, and for Claude Code on this computer, its native installer (`claude.exe`).
 
 The Windows app is newer and less tested than the Mac app. If you run into something, open an [issue](https://github.com/veewee/contour/issues).
 
